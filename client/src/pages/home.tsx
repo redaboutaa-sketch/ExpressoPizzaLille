@@ -152,7 +152,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-primary">Nos Pizzas</h3>
-                    <p className="text-sm text-muted-foreground">Base sauce tomate ou crème fraîche • 3 tailles: 10€, 13€, 18€</p>
+                    <p className="text-sm text-muted-foreground">Base sauce tomate ou crème fraîche • 3 tailles: 26cm, 31cm, 40cm</p>
                   </div>
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
