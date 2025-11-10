@@ -1,0 +1,212 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import {
+  Phone,
+  MapPin,
+  Clock,
+  Facebook,
+  Pizza,
+  UtensilsCrossed,
+  Gift,
+  CheckCircle2,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+/* ==============================================================
+   EXPRESSO PIZZA LILLE – Site vitrine (thème rouge & noir)
+   - Basé sur la structure SOS PNEUS 74
+   - SEO JSON-LD + sections vitrines + galerie + menu
+   ============================================================= */
+
+const Section = ({ id, className = "", children }: any) => (
+  <section id={id} className={className} role="region" aria-labelledby={`${id}-title`}>
+    {children}
+  </section>
+);
+
+const RESTO = {
+  name: "Expresso Pizza Lille",
+  city: "Lille",
+  phone: "0320541261",
+  phoneDisplay: "03 20 54 12 61",
+  address: "226 Rue d’Arras, 59000 Lille",
+  gmaps: "https://maps.google.com/?q=Expresso%20Pizza%20Lille%20226%20Rue%20d’Arras",
+  facebook: "https://www.facebook.com/p/Expresso-Pizza-LILLE-100063773760788/",
+  openingHours: "Lun–Dim 11h–14h / 18h–23h",
+} as const;
+
+export default function Website() {
+  const gallery = [
+    "/images/pizza1.jpg",
+    "/images/pizza2.jpg",
+    "/images/pizza3.jpg",
+    "/images/menu1.jpg",
+    "/images/menu2.jpg",
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: RESTO.name,
+    image: "/logo_expresso_pizza.jpg",
+    url: "https://expresso-pizza.fr",
+    telephone: RESTO.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: RESTO.address.split(",")[0],
+      addressLocality: "Lille",
+      postalCode: "59000",
+      addressCountry: "FR",
+    },
+    servesCuisine: ["Pizza", "Pâtes", "Sandwichs"],
+    sameAs: [RESTO.facebook],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "11:00",
+        closes: "23:00",
+      },
+    ],
+    makesOffer: [
+      { "@type": "Offer", name: "1 Pizza achetée = la 2e à -50%" },
+      { "@type": "Offer", name: "Livraison à partir de 15€" },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <div className="min-h-screen bg-black text-white font-sans">
+        {/* Header */}
+        <header className="fixed top-0 inset-x-0 z-50 bg-black/70 backdrop-blur border-b border-red-500/30">
+          <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" className="flex items-center gap-3 select-none" aria-label="Accueil Expresso Pizza">
+              <Image src="/logo_expresso_pizza.jpg" alt="Logo Expresso Pizza" width={160} height={60} className="h-14 w-auto" />
+              <span className="sr-only">Expresso Pizza Lille</span>
+            </a>
+            <nav className="hidden md:flex items-center gap-8 text-sm">
+              <a href="#menu" className="hover:text-red-400">Menu</a>
+              <a href="#offres" className="hover:text-red-400">Offres</a>
+              <a href="#galerie" className="hover:text-red-400">Galerie</a>
+              <a href="#contact" className="hover:text-red-400">Contact</a>
+            </nav>
+            <Button asChild className="rounded-2xl bg-red-600 hover:bg-red-700">
+              <a href={`tel:${RESTO.phone}`}><Phone className="mr-2 h-4 w-4" /> {RESTO.phoneDisplay}</a>
+            </Button>
+          </div>
+        </header>
+
+        <main>
+          {/* Hero */}
+          <Section id="hero" className="relative h-[100svh]">
+            <Image src="/images/pizza-hero.jpg" alt="Pizza artisanale au feu de bois Expresso Pizza Lille" fill priority className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+            <div className="absolute bottom-16 left-0 right-0 text-center">
+              <h1 className="text-5xl md:text-6xl font-extrabold text-red-500 drop-shadow-lg">Expresso Pizza Lille</h1>
+              <p className="mt-4 text-lg text-neutral-200">Pizzas artisanales, pâtes fraîches et sandwichs gourmands — sur place, à emporter ou en livraison.</p>
+              <div className="mt-6 flex justify-center gap-3">
+                <Button asChild size="lg" className="rounded-2xl bg-red-600 hover:bg-red-700">
+                  <a href={`tel:${RESTO.phone}`}><Phone className="mr-2 h-4 w-4" /> Commander</a>
+                </Button>
+                <Button asChild size="lg" className="rounded-2xl border border-white text-white hover:bg-white/10">
+                  <a href={RESTO.facebook} target="_blank" rel="noreferrer"><Facebook className="w-4 h-4 mr-2" /> Facebook</a>
+                </Button>
+              </div>
+            </div>
+          </Section>
+
+          {/* Menu */}
+          <Section id="menu" className="py-20 bg-neutral-950">
+            <div className="max-w-7xl mx-auto px-4">
+              <h2 id="menu-title" className="text-3xl md:text-4xl font-bold">Notre Menu</h2>
+              <p className="mt-3 text-neutral-300">Découvrez nos pizzas à base tomate 🍅 ou crème fraîche 🧀, toutes préparées avec des ingrédients frais et locaux.</p>
+              <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                  { icon: <Pizza className="w-6 h-6" />, title: "Reine", desc: "Jambon, champignons, mozzarella, olives" },
+                  { icon: <Pizza className="w-6 h-6" />, title: "4 Fromages", desc: "Mozzarella, chèvre, bleu, emmental" },
+                  { icon: <Pizza className="w-6 h-6" />, title: "Orientale", desc: "Merguez, poivrons, oignons rouges, mozzarella" },
+                ].map((p, i) => (
+                  <Card key={i} className="bg-white text-black rounded-2xl">
+                    <CardHeader className="flex items-center gap-2"><div className="text-red-600">{p.icon}</div><CardTitle>{p.title}</CardTitle></CardHeader>
+                    <CardContent><p className="text-sm text-neutral-700">{p.desc}</p></CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </Section>
+
+          {/* Offres */}
+          <Section id="offres" className="py-20 bg-black">
+            <div className="max-w-7xl mx-auto px-4">
+              <h2 id="offres-title" className="text-3xl md:text-4xl font-bold text-red-500">Offres Spéciales</h2>
+              <div className="mt-10 grid md:grid-cols-2 gap-6">
+                {[
+                  { icon: <Gift className="w-8 h-8 text-red-500" />, title: "1 pizza achetée = la 2e à -50%", desc: "Valable tous les jours sur les pizzas à emporter." },
+                  { icon: <UtensilsCrossed className="w-8 h-8 text-red-500" />, title: "Livraison offerte", desc: "À partir de 15€ de commande sur Lille." },
+                ].map((o, i) => (
+                  <Card key={i} className="bg-white text-black rounded-2xl">
+                    <CardHeader className="flex items-center gap-3"><div>{o.icon}</div><CardTitle>{o.title}</CardTitle></CardHeader>
+                    <CardContent><p className="text-sm text-neutral-700">{o.desc}</p></CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </Section>
+
+          {/* Galerie */}
+          <Section id="galerie" className="py-20 bg-neutral-950">
+            <div className="max-w-7xl mx-auto px-4">
+              <h2 id="galerie-title" className="text-3xl md:text-4xl font-bold">Galerie</h2>
+              <div className="mt-10 grid md:grid-cols-3 gap-6">
+                {gallery.map((src, i) => (
+                  <div key={i} className="relative h-64 rounded-2xl overflow-hidden ring-1 ring-white/10">
+                    <Image src={src} alt={`Photo Expresso Pizza ${i + 1}`} fill className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Section>
+
+          {/* Contact */}
+          <Section id="contact" className="py-20 bg-black">
+            <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-3 gap-6">
+              <Card className="bg-white text-black rounded-2xl">
+                <CardHeader><CardTitle>Contact</CardTitle></CardHeader>
+                <CardContent className="space-y-3 text-sm">
+                  <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-black" />{RESTO.phoneDisplay}</div>
+                  <div className="flex items-start gap-2"><MapPin className="w-4 h-4 mt-0.5 text-black" /><a href={RESTO.gmaps} target="_blank" rel="noreferrer" className="underline">{RESTO.address}</a></div>
+                  <div className="flex items-center gap-2"><Clock className="w-4 h-4 text-black" />{RESTO.openingHours}</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white rounded-2xl lg:col-span-2">
+                <CardContent className="p-0">
+                  <iframe title="Localisation Expresso Pizza Lille" className="w-full h-[360px] rounded-2xl" loading="lazy" src={`${RESTO.gmaps}&output=embed`} />
+                </CardContent>
+              </Card>
+            </div>
+          </Section>
+        </main>
+
+        <footer className="border-t border-red-500/30 py-10 bg-neutral-950">
+          <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6 items-center">
+            <div>
+              <div className="font-bold text-red-500">{RESTO.name}</div>
+              <div className="text-sm text-neutral-400">Pizzas artisanales • Livraison • Sur place</div>
+            </div>
+            <div className="text-sm text-neutral-400">© {new Date().getFullYear()} — Tous droits réservés.</div>
+            <div className="flex justify-start md:justify-end">
+              <Button asChild className="rounded-2xl bg-red-600 hover:bg-red-700">
+                <a href={RESTO.facebook} target="_blank" rel="noreferrer"><Facebook className="w-4 h-4 mr-2" />Facebook</a>
+              </Button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
+  );
+}
