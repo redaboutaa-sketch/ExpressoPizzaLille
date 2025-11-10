@@ -155,6 +155,14 @@ export default function Home() {
                   </Card>
                 ))}
               </div>
+              <div className="mt-10 text-center">
+                <Button asChild size="lg" className="rounded-2xl" data-testid="button-see-full-menu">
+                  <a href="/menu">
+                    <UtensilsCrossed className="w-4 h-4 mr-2" />
+                    Voir le menu complet
+                  </a>
+                </Button>
+              </div>
             </div>
           </Section>
 
