@@ -3,6 +3,18 @@ import fs from "fs";
 import https from "https";
 import path from "path";
 
+// Check if OpenAI API key is available before proceeding
+if (!process.env.OPENAI_API_KEY) {
+  console.log("\n⚠️  OPENAI_API_KEY not found in environment variables.");
+  console.log("This script is optional and only needed if you want to generate AI images.");
+  console.log("\nTo use AI image generation:");
+  console.log("1. Get an API key from https://platform.openai.com");
+  console.log("2. Add it to Replit Secrets as OPENAI_API_KEY");
+  console.log("3. Run: npx tsx scripts/generate-images.ts");
+  console.log("\nThe website will work perfectly with the existing stock images! 🍕\n");
+  process.exit(0);
+}
+
 // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 

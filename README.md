@@ -39,22 +39,25 @@ npm run dev
 
 ## AI Image Generation (Optional)
 
-To generate professional AI images for the website:
+The website currently uses professional stock images and works perfectly as-is. If you want to generate custom AI images instead:
 
-1. Add your `OPENAI_API_KEY` to Replit Secrets
-2. Run the generation script:
+1. Get an OpenAI API key from https://platform.openai.com
+2. Add your `OPENAI_API_KEY` to Replit Secrets
+3. Run the generation script:
 
 ```bash
 npx tsx scripts/generate-images.ts
 ```
 
-This will create high-quality images for:
+This will create high-quality AI-generated images for:
 - Hero banner (pizza-hero.jpg)
 - Menu items (pizza1.jpg, pizza2.jpg, pizza3.jpg)
 - Restaurant interior (menu1.jpg, menu2.jpg)
 - Logo (logo_expresso_pizza.jpg)
 
 Images are saved to `client/public/images/`
+
+**Note:** The script will gracefully exit if no API key is found, so you can safely ignore it if you're happy with the current stock images.
 
 ## Restaurant Information
 
