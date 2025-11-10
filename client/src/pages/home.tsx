@@ -157,37 +157,40 @@ export default function Home() {
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {[
-                    { name: "Margherita", desc: "Sauce tomate, Mozzarella, Basilic" },
-                    { name: "Sicilienne", desc: "Sauce tomate, Mozzarella, Anchois, Câpres" },
-                    { name: "Reine", desc: "Sauce tomate, Mozzarella, Jambon, Champignons" },
-                    { name: "Royale", desc: "Sauce tomate, Mozzarella, Sauce BBQ, Viande hachée, Oignons, Champignons, Poivrons" },
-                    { name: "Thon", desc: "Sauce tomate, Mozzarella, Thon, Oignons, Poivrons" },
-                    { name: "Végétarienne", desc: "Sauce tomate, Mozzarella, Poivrons, Oignons, Champignons, Artichauts" },
-                    { name: "4 Fromages", desc: "Sauce tomate, Mozzarella, Chèvre, Gorgonzola, Emmental, Oignon" },
-                    { name: "Fruits de Mer", desc: "Sauce tomate, Mozzarella, Ail, Oignon, Fruits de mer" },
-                    { name: "Bolognaise", desc: "Sauce tomate, Mozzarella, Sauce bolognaise, Viande hachée" },
-                    { name: "Orientale", desc: "Sauce tomate, Mozzarella, Merguez, Poivrons, Oignons" },
-                    { name: "Chicken", desc: "Sauce tomate, Mozzarella, Poulet, Oignons, Poivrons, Olives" },
-                    { name: "Spéciale", desc: "Sauce tomate, Mozzarella, Merguez, Poulet, Chorizo, Œuf" },
-                    { name: "Cannibale", desc: "Sauce tomate, Mozzarella, Bolognaise, Merguez, Jambon" },
-                    { name: "Expresso", desc: "Sauce tomate, Mozzarella, Poulet, Œuf, Merguez, Oignons" },
-                    { name: "Hawaïenne", desc: "Sauce tomate, Mozzarella, Jambon, Poulet, Ananas" },
-                    { name: "Buffalo", desc: "Sauce tomate, Mozzarella, Boursin, Poulet fondant, Oignons, Sauce barbecue" },
-                    { name: "Chef", desc: "Crème fraîche, Mozzarella, Viande hachée, Poulet, Pomme de terre, Oignons" },
-                    { name: "Gorgonzola", desc: "Crème fraîche, Mozzarella, Gorgonzola" },
-                    { name: "Maroilles", desc: "Crème fraîche, Mozzarella, Maroilles" },
-                    { name: "Chèvre", desc: "Crème fraîche, Mozzarella, Chèvre, Miel, Sauce curry" },
-                    { name: "Le Boursin", desc: "Crème fraîche, Mozzarella, Poulet, Boursin, Pomme de terre" },
-                    { name: "Kebab", desc: "Crème fraîche, Mozzarella, Kebab, Pomme de terre" },
-                    { name: "Saumon", desc: "Crème fraîche, Mozzarella, Saumon fumé" },
-                    { name: "Latina", desc: "Crème fraîche, Mozzarella, Saumon, Pomme de terre" },
-                    { name: "Tartiflette", desc: "Crème fraîche, Mozzarella, Jambon, Reblochon, Pomme de terre, Lardons, Oignons" },
-                    { name: "Savoyarde", desc: "Crème fraîche, Mozzarella, Lardons, Reblochon, Oignons, Pomme de terre" },
-                    { name: "Indienne", desc: "Crème fraîche, Mozzarella, Poulet tandoori, Oignons, Maïs, Sauce curry" },
+                    { name: "Margherita", desc: "Sauce tomate, Mozzarella, Basilic", prices: "10€ • 13€ • 18€" },
+                    { name: "Sicilienne", desc: "Sauce tomate, Mozzarella, Anchois, Câpres", prices: "10€ • 13€ • 18€" },
+                    { name: "Reine", desc: "Sauce tomate, Mozzarella, Jambon, Champignons", prices: "10€ • 13€ • 18€" },
+                    { name: "Royale", desc: "Sauce tomate, Mozzarella, Sauce BBQ, Viande hachée, Oignons, Champignons, Poivrons", prices: "10€ • 13€ • 18€" },
+                    { name: "Thon", desc: "Sauce tomate, Mozzarella, Thon, Oignons, Poivrons", prices: "10€ • 13€ • 18€" },
+                    { name: "Végétarienne", desc: "Sauce tomate, Mozzarella, Poivrons, Oignons, Champignons, Artichauts", prices: "10€ • 13€ • 18€" },
+                    { name: "4 Fromages", desc: "Sauce tomate, Mozzarella, Chèvre, Gorgonzola, Emmental, Oignon", prices: "10€ • 13€ • 18€" },
+                    { name: "Fruits de Mer", desc: "Sauce tomate, Mozzarella, Ail, Oignon, Fruits de mer", prices: "10€ • 14€ • 18€" },
+                    { name: "Bolognaise", desc: "Sauce tomate, Mozzarella, Sauce bolognaise, Viande hachée", prices: "10€ • 13€ • 18€" },
+                    { name: "Orientale", desc: "Sauce tomate, Mozzarella, Merguez, Poivrons, Oignons", prices: "11€ • 14€ • 18€" },
+                    { name: "Chicken", desc: "Sauce tomate, Mozzarella, Poulet, Oignons, Poivrons, Olives", prices: "11€ • 14€ • 18€" },
+                    { name: "Spéciale", desc: "Sauce tomate, Mozzarella, Merguez, Poulet, Chorizo, Œuf", prices: "11€ • 14€ • 18€" },
+                    { name: "Cannibale", desc: "Sauce tomate, Mozzarella, Bolognaise, Merguez, Jambon", prices: "10€ • 14€ • 18€" },
+                    { name: "Expresso", desc: "Sauce tomate, Mozzarella, Poulet, Œuf, Merguez, Oignons", prices: "12€ • 15€ • 18€" },
+                    { name: "Hawaïenne", desc: "Sauce tomate, Mozzarella, Jambon, Poulet, Ananas", prices: "11€ • 14€ • 18€" },
+                    { name: "Buffalo", desc: "Sauce tomate, Mozzarella, Boursin, Poulet fondant, Oignons, Sauce barbecue", prices: "11€ • 14€ • 18€" },
+                    { name: "Chef", desc: "Crème fraîche, Mozzarella, Viande hachée, Poulet, Pomme de terre, Oignons", prices: "11€ • 14€ • 18€" },
+                    { name: "Gorgonzola", desc: "Crème fraîche, Mozzarella, Gorgonzola", prices: "10€ • 13€ • 18€" },
+                    { name: "Maroilles", desc: "Crème fraîche, Mozzarella, Maroilles", prices: "11€ • 14€ • 18€" },
+                    { name: "Chèvre", desc: "Crème fraîche, Mozzarella, Chèvre, Miel, Sauce curry", prices: "11€ • 14€ • 18€" },
+                    { name: "Le Boursin", desc: "Crème fraîche, Mozzarella, Poulet, Boursin, Pomme de terre", prices: "11€ • 14€ • 18€" },
+                    { name: "Kebab", desc: "Crème fraîche, Mozzarella, Kebab, Pomme de terre", prices: "10€ • 13€ • 18€" },
+                    { name: "Saumon", desc: "Crème fraîche, Mozzarella, Saumon fumé", prices: "11€ • 13€ • 18€" },
+                    { name: "Latina", desc: "Crème fraîche, Mozzarella, Saumon, Pomme de terre", prices: "11€ • 14€ • 18€" },
+                    { name: "Tartiflette", desc: "Crème fraîche, Mozzarella, Jambon, Reblochon, Pomme de terre, Lardons, Oignons", prices: "11€ • 14€ • 18€" },
+                    { name: "Savoyarde", desc: "Crème fraîche, Mozzarella, Lardons, Reblochon, Oignons, Pomme de terre", prices: "11€ • 14€ • 18€" },
+                    { name: "Indienne", desc: "Crème fraîche, Mozzarella, Poulet tandoori, Oignons, Maïs, Sauce curry", prices: "11€ • 13€ • 18€" },
                   ].map((pizza, i) => (
                     <Card key={i} className="rounded-xl" data-testid={`card-pizza-${i}`}>
                       <CardContent className="p-4">
-                        <h4 className="font-semibold text-primary mb-1">{pizza.name}</h4>
+                        <div className="flex justify-between items-start gap-2 mb-1">
+                          <h4 className="font-semibold text-primary">{pizza.name}</h4>
+                          <Badge variant="secondary" className="text-xs whitespace-nowrap">{pizza.prices}</Badge>
+                        </div>
                         <p className="text-xs text-muted-foreground">{pizza.desc}</p>
                       </CardContent>
                     </Card>
