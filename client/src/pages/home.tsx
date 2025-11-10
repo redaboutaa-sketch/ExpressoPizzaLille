@@ -1,10 +1,16 @@
-import { Phone, MapPin, Clock, Facebook, Pizza, UtensilsCrossed, Gift } from "lucide-react";
+import { Phone, MapPin, Clock, Facebook, Pizza, UtensilsCrossed, Gift, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MobileMenu } from "@/components/mobile-menu";
 import pizzaHero from "@assets/stock_images/delicious_pizza_8ee5688e.jpg";
 import pizza1 from "@assets/stock_images/delicious_pizza_a3fa41f6.jpg";
 import pizza2 from "@assets/stock_images/delicious_pizza_8a04627b.jpg";
+import pizzaImg from "@assets/stock_images/delicious_margherita_0b342b75.jpg";
+import pastaImg from "@assets/stock_images/fresh_pasta_penne_wi_f9afb6e3.jpg";
+import sandwichImg from "@assets/stock_images/grilled_panini_sandw_999dabe0.jpg";
+import lasagnaImg from "@assets/stock_images/homemade_lasagna_bol_e141d6a3.jpg";
+import dessertImg from "@assets/stock_images/tiramisu_dessert_wit_52ca4fb3.jpg";
 import logo from "@assets/image_1762768142547.png";
 import { useEffect } from "react";
 
@@ -133,32 +139,242 @@ export default function Home() {
           {/* Menu */}
           <Section id="menu" className="py-20 bg-neutral-950">
             <div className="max-w-7xl mx-auto px-4">
-              <h2 id="menu-title" className="text-3xl md:text-4xl font-bold" data-testid="text-menu-title">Notre Menu</h2>
-              <p className="mt-3 text-muted-foreground" data-testid="text-menu-description">
-                Découvrez nos pizzas à base tomate ou crème fraîche, toutes préparées avec des ingrédients frais et locaux.
+              <h2 id="menu-title" className="text-3xl md:text-4xl font-bold text-center mb-3" data-testid="text-menu-title">Notre Menu Complet</h2>
+              <p className="text-center text-muted-foreground mb-12" data-testid="text-menu-description">
+                Toutes nos spécialités préparées avec des ingrédients frais
               </p>
-              <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                  { icon: <Pizza className="w-6 h-6" />, title: "Reine", desc: "Jambon, champignons, mozzarella, olives" },
-                  { icon: <Pizza className="w-6 h-6" />, title: "4 Fromages", desc: "Mozzarella, chèvre, bleu, emmental" },
-                  { icon: <Pizza className="w-6 h-6" />, title: "Orientale", desc: "Merguez, poivrons, oignons rouges, mozzarella" },
-                ].map((p, i) => (
-                  <Card key={i} className="rounded-2xl" data-testid={`card-pizza-${i}`}>
-                    <CardHeader className="flex flex-row items-center gap-3 space-y-0">
-                      <div className="text-primary">{p.icon}</div>
-                      <CardTitle>{p.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">{p.desc}</p>
-                    </CardContent>
-                  </Card>
-                ))}
+
+              {/* Pizzas Section */}
+              <div className="mb-16">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={pizzaImg} alt="Pizzas" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Nos Pizzas</h3>
+                    <p className="text-sm text-muted-foreground">Base sauce tomate ou crème fraîche • 3 tailles: 10€, 13€, 18€</p>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    { name: "Margherita", desc: "Sauce tomate, Mozzarella, Basilic" },
+                    { name: "Sicilienne", desc: "Sauce tomate, Mozzarella, Anchois, Câpres" },
+                    { name: "Reine", desc: "Sauce tomate, Mozzarella, Jambon, Champignons" },
+                    { name: "Royale", desc: "Sauce tomate, Mozzarella, Sauce BBQ, Viande hachée, Oignons, Champignons, Poivrons" },
+                    { name: "Thon", desc: "Sauce tomate, Mozzarella, Thon, Oignons, Poivrons" },
+                    { name: "Végétarienne", desc: "Sauce tomate, Mozzarella, Poivrons, Oignons, Champignons, Artichauts" },
+                    { name: "4 Fromages", desc: "Sauce tomate, Mozzarella, Chèvre, Gorgonzola, Emmental, Oignon" },
+                    { name: "Fruits de Mer", desc: "Sauce tomate, Mozzarella, Ail, Oignon, Fruits de mer" },
+                    { name: "Bolognaise", desc: "Sauce tomate, Mozzarella, Sauce bolognaise, Viande hachée" },
+                    { name: "Orientale", desc: "Sauce tomate, Mozzarella, Merguez, Poivrons, Oignons" },
+                    { name: "Chicken", desc: "Sauce tomate, Mozzarella, Poulet, Oignons, Poivrons, Olives" },
+                    { name: "Spéciale", desc: "Sauce tomate, Mozzarella, Merguez, Poulet, Chorizo, Œuf" },
+                    { name: "Cannibale", desc: "Sauce tomate, Mozzarella, Bolognaise, Merguez, Jambon" },
+                    { name: "Expresso", desc: "Sauce tomate, Mozzarella, Poulet, Œuf, Merguez, Oignons" },
+                    { name: "Hawaïenne", desc: "Sauce tomate, Mozzarella, Jambon, Poulet, Ananas" },
+                    { name: "Buffalo", desc: "Sauce tomate, Mozzarella, Boursin, Poulet fondant, Oignons, Sauce barbecue" },
+                    { name: "Chef", desc: "Crème fraîche, Mozzarella, Viande hachée, Poulet, Pomme de terre, Oignons" },
+                    { name: "Gorgonzola", desc: "Crème fraîche, Mozzarella, Gorgonzola" },
+                    { name: "Maroilles", desc: "Crème fraîche, Mozzarella, Maroilles" },
+                    { name: "Chèvre", desc: "Crème fraîche, Mozzarella, Chèvre, Miel, Sauce curry" },
+                    { name: "Le Boursin", desc: "Crème fraîche, Mozzarella, Poulet, Boursin, Pomme de terre" },
+                    { name: "Kebab", desc: "Crème fraîche, Mozzarella, Kebab, Pomme de terre" },
+                    { name: "Saumon", desc: "Crème fraîche, Mozzarella, Saumon fumé" },
+                    { name: "Latina", desc: "Crème fraîche, Mozzarella, Saumon, Pomme de terre" },
+                    { name: "Tartiflette", desc: "Crème fraîche, Mozzarella, Jambon, Reblochon, Pomme de terre, Lardons, Oignons" },
+                    { name: "Savoyarde", desc: "Crème fraîche, Mozzarella, Lardons, Reblochon, Oignons, Pomme de terre" },
+                    { name: "Indienne", desc: "Crème fraîche, Mozzarella, Poulet tandoori, Oignons, Maïs, Sauce curry" },
+                  ].map((pizza, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-pizza-${i}`}>
+                      <CardContent className="p-4">
+                        <h4 className="font-semibold text-primary mb-1">{pizza.name}</h4>
+                        <p className="text-xs text-muted-foreground">{pizza.desc}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                <p className="text-xs text-center text-muted-foreground mt-4">+ Supplément ingrédients : 1€</p>
               </div>
-              <div className="mt-10 text-center">
-                <Button asChild size="lg" className="rounded-2xl" data-testid="button-see-full-menu">
+
+              {/* Pâtes Section */}
+              <div className="mb-16">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={pastaImg} alt="Pâtes" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Pennes, Spaghettis ou Tagliatelles</h3>
+                    <p className="text-sm text-muted-foreground">7€</p>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {[
+                    "Bolognaise",
+                    "Carbonara",
+                    "Fruits de Mer",
+                    "Saumon Fumé",
+                    "3 Fromages",
+                    "Champignon & Poulet",
+                  ].map((pasta, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-pasta-${i}`}>
+                      <CardContent className="p-4">
+                        <p className="font-semibold text-sm">{pasta}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Assiettes Pâtes */}
+              <div className="mb-16">
+                <h3 className="text-xl font-bold text-primary mb-4">Assiettes Pâtes + Escalopes de Poulet</h3>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {[
+                    { name: "Escalope Poulet à la Crème", price: "9€" },
+                    { name: "Escalope Milanaise (Pâtes + Escalope + Œuf)", price: "9€" },
+                  ].map((plate, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-pasta-plate-${i}`}>
+                      <CardContent className="p-4 flex justify-between items-center">
+                        <p className="font-semibold text-sm">{plate.name}</p>
+                        <Badge variant="secondary">{plate.price}</Badge>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sandwiches Section */}
+              <div className="mb-16">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={sandwichImg} alt="Sandwiches" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Sandwiches & Panini</h3>
+                    <p className="text-sm text-muted-foreground">4€</p>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-3 gap-4">
+                  {[
+                    "Jambon de Dinde",
+                    "Poulet Curry",
+                    "Merguez",
+                    "3 Fromages",
+                  ].map((sandwich, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-sandwich-${i}`}>
+                      <CardContent className="p-4">
+                        <p className="font-semibold text-sm">{sandwich}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sandwich Chaud */}
+              <div className="mb-16">
+                <h3 className="text-xl font-bold text-primary mb-4">Sandwich Chaud</h3>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {[
+                    { name: "Menu 1 (Kebab)", price: "7€", desc: "Seul 4.50€" },
+                    { name: "Brochetté de Poulet, Viande de Kebab, Kebab Classique", price: "Menu complet 8€" },
+                  ].map((item, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-hot-sandwich-${i}`}>
+                      <CardContent className="p-4">
+                        <div className="flex justify-between items-start mb-1">
+                          <p className="font-semibold text-sm">{item.name}</p>
+                          <Badge variant="secondary">{item.price}</Badge>
+                        </div>
+                        {item.desc && <p className="text-xs text-muted-foreground">{item.desc}</p>}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sandwich Roulé */}
+              <div className="mb-16">
+                <h3 className="text-xl font-bold text-primary mb-4">Sandwich Roulé • Composez votre Roulé</h3>
+                <Card className="rounded-xl" data-testid="card-compose-roule">
+                  <CardContent className="p-4">
+                    <p className="font-semibold mb-2">5€</p>
+                    <div className="grid md:grid-cols-3 gap-3 text-sm">
+                      <div>
+                        <p className="font-semibold text-primary mb-1">Viande</p>
+                        <p className="text-xs text-muted-foreground">Poulet, Merguez, Viande</p>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-primary mb-1">Légumes</p>
+                        <p className="text-xs text-muted-foreground">Salade, Tomate, Oignon</p>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-primary mb-1">Sauce</p>
+                        <p className="text-xs text-muted-foreground">Algérienne, Samouraï, Ketchup, Mayonnaise, Américaine, Blanche, Harissa</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-border">
+                      <p className="text-xs font-semibold">Extras disponibles:</p>
+                      <p className="text-xs text-muted-foreground">Merguez, Jambon, Lardon, Pomme de terre, Boursin, Gorgonzola, Œuf</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Lasagne */}
+              <div className="mb-16">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={lasagnaImg} alt="Lasagne" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Lasagne</h3>
+                    <p className="text-sm text-muted-foreground">8€</p>
+                  </div>
+                </div>
+                <Card className="rounded-xl max-w-md" data-testid="card-lasagna">
+                  <CardContent className="p-4">
+                    <p className="font-semibold">Lasagne Bolognaise</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Desserts & Boissons */}
+              <div className="mb-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={dessertImg} alt="Desserts" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Desserts & Boissons</h3>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { name: "Eau", price: "1.80€" },
+                    { name: "Boissons 33cl", price: "1.80€" },
+                    { name: "Boissons 1.5L", price: "3.50€" },
+                    { name: "Boissons 2L", price: "4€" },
+                    { name: "Ice Tea", price: "3.80€" },
+                    { name: "Tiramisu fait maison au choix", price: "4€" },
+                    { name: "Carambar, chocolat blanc, fruits rouges, Nutella, Oréo", price: "2.50€" },
+                    { name: "Häagen-Dazs", price: "3.80€" },
+                  ].map((item, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-dessert-${i}`}>
+                      <CardContent className="p-4">
+                        <div className="flex justify-between items-start">
+                          <p className="font-semibold text-sm flex-1">{item.name}</p>
+                          <Badge variant="secondary" className="ml-2">{item.price}</Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-12 text-center">
+                <Button asChild size="lg" className="rounded-2xl" data-testid="button-order-online">
                   <a href="/menu">
-                    <UtensilsCrossed className="w-4 h-4 mr-2" />
-                    Voir le menu complet
+                    <ShoppingCart className="w-4 h-4 mr-2" />
+                    Commander en ligne
                   </a>
                 </Button>
               </div>
