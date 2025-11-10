@@ -5,8 +5,7 @@ import { MobileMenu } from "@/components/mobile-menu";
 import pizzaHero from "@assets/stock_images/delicious_pizza_8ee5688e.jpg";
 import pizza1 from "@assets/stock_images/delicious_pizza_a3fa41f6.jpg";
 import pizza2 from "@assets/stock_images/delicious_pizza_8a04627b.jpg";
-import interior1 from "@assets/stock_images/restaurant_interior_b313ee0c.jpg";
-import interior2 from "@assets/stock_images/restaurant_interior_da5c9af3.jpg";
+import logo from "@assets/image_1762768142547.png";
 import { useEffect } from "react";
 
 const RESTO = {
@@ -27,7 +26,7 @@ const Section = ({ id, children, className = "" }: { id: string; children: React
 );
 
 export default function Home() {
-  const gallery = [pizza1, pizza2, pizzaHero, interior1, interior2];
+  const gallery = [pizza1, pizza2, pizzaHero];
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
@@ -74,7 +73,7 @@ export default function Home() {
         <header className="fixed top-0 inset-x-0 z-50 bg-black/70 backdrop-blur border-b border-primary/30">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
             <a href="#" className="flex items-center gap-3 select-none" aria-label="Accueil Expresso Pizza" data-testid="link-home">
-              <div className="text-2xl font-extrabold text-primary">EXPRESSO PIZZA</div>
+              <img src={logo} alt="Expresso Pizza" className="h-10 w-auto" />
               <span className="sr-only">Expresso Pizza Lille</span>
             </a>
             <nav className="hidden md:flex items-center gap-8 text-sm" data-testid="nav-main">

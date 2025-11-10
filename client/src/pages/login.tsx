@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Pizza } from "lucide-react";
+import logo from "@assets/image_1762768142547.png";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -42,9 +42,8 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 flex flex-col items-center">
-          <div className="flex items-center gap-2 mb-4">
-            <Pizza className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold">Expresso Pizza</span>
+          <div className="flex items-center justify-center mb-4">
+            <img src={logo} alt="Expresso Pizza" className="h-12 w-auto" />
           </div>
           <CardTitle className="text-2xl">Connexion Admin</CardTitle>
           <CardDescription>

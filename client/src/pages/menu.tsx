@@ -8,6 +8,7 @@ import { Pizza, ShoppingCart, ArrowLeft } from "lucide-react";
 import { useCart } from "@/contexts/cart-context";
 import { useToast } from "@/hooks/use-toast";
 import { CartIcon } from "@/components/cart-icon";
+import logo from "@assets/image_1762768142547.png";
 import type { MenuItem, MenuCategory } from "@shared/schema";
 
 export default function MenuPage() {
