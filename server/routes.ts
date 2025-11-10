@@ -1,9 +1,12 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { insertReviewSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
+import type { IStorage } from "./storage";
+import { insertReviewSchema, insertOrderSchema, insertOrderItemSchema, insertUserSchema } from "@shared/schema";
+import passport from "passport";
+import bcrypt from "bcryptjs";
+import { requireAuth, requireAdmin } from "./auth";
 
-export async function registerRoutes(app: Express): Promise<Server> {
+export async function registerRoutes(app: Express, storage: IStorage): Promise<Server> {
   app.get("/api/categories", async (_req, res) => {
     try {
       const categories = await storage.getCategories();
@@ -95,6 +98,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Error stack:", error.stack);
       }
       res.status(400).json({ error: "Invalid order data", details: error instanceof Error ? error.message : "Unknown error" });
+    }
+  });
+
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const { username, password } = insertUserSchema.parse(req.body);
+      
+      const existingUser = await storage.getUserByUsername(username);
+      if (existingUser) {
+        return res.status(400).json({ error: "Nom d'utilisateur déjà pris" });
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const user = await storage.createUser({
+        username,
+        password: hashedPassword,
+      });
+
+      res.status(201).json({ message: "Utilisateur créé avec succès", userId: user.id });
+    } catch (error) {
+      console.error("Failed to register user:", error);
+      res.status(400).json({ error: "Invalid registration data" });
+    }
+  });
+
+  app.post("/api/auth/login", (req, res, next) => {
+    passport.authenticate("local", (err: any, user: any, info: any) => {
+      if (err) {
+        return next(err);
+      }
+      if (!user) {
+        return res.status(401).json({ error: info?.message || "Échec de la connexion" });
+      }
+      req.logIn(user, (err) => {
+        if (err) {
+          return next(err);
+        }
+        return res.json({
+          message: "Connexion réussie",
+          user: {
+            id: user.id,
+            username: user.username,
+            isAdmin: user.isAdmin,
+          },
+        });
+      });
+    })(req, res, next);
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        return res.status(500).json({ error: "Échec de la déconnexion" });
+      }
+      res.json({ message: "Déconnexion réussie" });
+    });
+  });
+
+  app.get("/api/auth/me", (req, res) => {
+    if (req.isAuthenticated()) {
+      res.json({
+        user: {
+          id: req.user.id,
+          username: req.user.username,
+          isAdmin: req.user.isAdmin,
+        },
+      });
+    } else {
+      res.status(401).json({ error: "Non authentifié" });
     }
   });
 
