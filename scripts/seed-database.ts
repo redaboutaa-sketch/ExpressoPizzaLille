@@ -6,11 +6,14 @@ async function seed() {
   console.log("🌱 Seeding database...");
 
   const hashedPassword = await bcrypt.hash("admin123", 10);
-  await db.insert(users).values({
-    username: "admin",
-    password: hashedPassword,
-    isAdmin: true,
-  }).onConflictDoNothing();
+  await db
+    .insert(users)
+    .values({
+      username: "admin",
+      password: hashedPassword,
+      isAdmin: true,
+    })
+    .onConflictDoNothing();
   console.log("✅ Admin user created (username: admin, password: admin123)");
 
   const categories = [
@@ -24,10 +27,14 @@ async function seed() {
   console.log(`✅ Ensured ${categories.length} categories exist`);
 
   const allCategories = await db.select().from(menuCategories);
-  const pizzaCategoryId = allCategories.find(c => c.name === "pizzas")!.id;
-  const pastaCategoryId = allCategories.find(c => c.name === "pasta")!.id;
-  const sandwichCategoryId = allCategories.find(c => c.name === "sandwiches")!.id;
-  const dessertCategoryId = allCategories.find(c => c.name === "desserts")!.id;
+  const pizzaCategoryId = allCategories.find((c) => c.name === "pizzas")!.id;
+  const pastaCategoryId = allCategories.find((c) => c.name === "pasta")!.id;
+  const sandwichCategoryId = allCategories.find(
+    (c) => c.name === "sandwiches",
+  )!.id;
+  const dessertCategoryId = allCategories.find(
+    (c) => c.name === "desserts",
+  )!.id;
 
   const items = [
     {
