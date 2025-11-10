@@ -4,11 +4,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Pizza, ShoppingCart } from "lucide-react";
+import { Pizza, ShoppingCart, ArrowLeft } from "lucide-react";
+import { useCart } from "@/contexts/cart-context";
+import { useToast } from "@/hooks/use-toast";
+import { CartIcon } from "@/components/cart-icon";
 import type { MenuItem, MenuCategory } from "@shared/schema";
 
 export default function MenuPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const { addToCart } = useCart();
+  const { toast } = useToast();
 
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<MenuCategory[]>({
     queryKey: ["/api/categories"],
@@ -44,9 +49,19 @@ export default function MenuPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="max-w-7xl mx-auto px-4 py-20">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center" data-testid="text-menu-page-title">
-          Notre Menu
-        </h1>
+        <div className="flex justify-between items-center mb-8">
+          <div className="flex items-center gap-4">
+            <Button asChild variant="ghost" size="icon" data-testid="button-back-home">
+              <a href="/">
+                <ArrowLeft className="w-4 h-4" />
+              </a>
+            </Button>
+            <h1 className="text-4xl md:text-5xl font-bold" data-testid="text-menu-page-title">
+              Notre Menu
+            </h1>
+          </div>
+          <CartIcon />
+        </div>
 
         <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="w-full">
           <TabsList className="w-full justify-start mb-8 flex-wrap h-auto gap-2" data-testid="menu-category-tabs">
@@ -92,6 +107,13 @@ export default function MenuPage() {
                   <Button 
                     className="w-full" 
                     disabled={!item.available}
+                    onClick={() => {
+                      addToCart(item);
+                      toast({
+                        title: "Ajouté au panier",
+                        description: `${item.nameFr} a été ajouté à votre panier`,
+                      });
+                    }}
                     data-testid={`button-add-to-cart-${item.id}`}
                   >
                     <ShoppingCart className="w-4 h-4 mr-2" />

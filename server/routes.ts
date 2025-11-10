@@ -61,9 +61,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/orders", async (req, res) => {
     try {
+      console.log("Order request body:", JSON.stringify(req.body, null, 2));
       const { order, items } = req.body;
+      
+      if (!order || !items) {
+        console.error("Missing order or items in request body");
+        return res.status(400).json({ error: "Missing order or items" });
+      }
+
+      console.log("Validating order:", order);
       const validatedOrder = insertOrderSchema.parse(order);
+      console.log("Order validated successfully");
+      
       const createdOrder = await storage.createOrder(validatedOrder);
+      console.log("Order created:", createdOrder.id);
       
       const orderItems = await Promise.all(
         items.map((item: any) => {
@@ -75,10 +86,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
       );
 
+      console.log("Order items created:", orderItems.length);
       res.status(201).json({ order: createdOrder, items: orderItems });
     } catch (error) {
       console.error("Failed to create order:", error);
-      res.status(400).json({ error: "Invalid order data" });
+      if (error instanceof Error) {
+        console.error("Error message:", error.message);
+        console.error("Error stack:", error.stack);
+      }
+      res.status(400).json({ error: "Invalid order data", details: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
