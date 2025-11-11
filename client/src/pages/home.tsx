@@ -292,30 +292,29 @@ export default function Home() {
 
               {/* Sandwich Roulé */}
               <div className="mb-16">
-                <h3 className="text-xl font-bold text-primary mb-4">Compose ton Roulé</h3>
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-xl font-bold text-primary">Compose ton Roulé</h3>
+                  <Badge variant="secondary" className="text-base">6€</Badge>
+                </div>
                 <Card className="rounded-xl" data-testid="card-compose-roule">
                   <CardContent className="p-4">
-                    <div className="grid md:grid-cols-4 gap-4 text-sm mb-4">
+                    <div className="grid md:grid-cols-3 gap-4 text-sm mb-4">
                       <div>
                         <p className="font-semibold text-primary mb-2">Viande</p>
-                        <p className="text-xs text-muted-foreground">Poulet, Cuisse, Viande</p>
+                        <p className="text-xs text-muted-foreground">Poulet, Viande Kebab, Viande Hachée</p>
                       </div>
                       <div>
-                        <p className="font-semibold text-primary mb-2">Crudités</p>
-                        <p className="text-xs text-muted-foreground">Légumes</p>
+                        <p className="font-semibold text-primary mb-2">Tes 2 légumes</p>
+                        <p className="text-xs text-muted-foreground">Oignons, Poivrons, Olives Noires, Champignons, Maïs, Pomme de Terre</p>
                       </div>
                       <div>
-                        <p className="font-semibold text-primary mb-2">Accompagnement</p>
-                        <p className="text-xs text-muted-foreground">Champignons, Pomme de terre</p>
-                      </div>
-                      <div>
-                        <p className="font-semibold text-primary mb-2">Sauce</p>
-                        <p className="text-xs text-muted-foreground">Au choix</p>
+                        <p className="font-semibold text-primary mb-2">Ta Sauce</p>
+                        <p className="text-xs text-muted-foreground">Mayo, Ketchup, Américaine, Samouraï, Andalouse, Hannibal, Pitta</p>
                       </div>
                     </div>
                     <div className="mt-3 pt-3 border-t border-border">
                       <div className="flex justify-between items-center flex-wrap gap-2">
-                        <p className="text-xs font-semibold">Les extras: Viande hachée, Saumon fumé, Américaine, Samourain, Andalouse, Pitta</p>
+                        <p className="text-xs font-semibold">Extras: Merguez, Lardons, Saumon, Jambon, Chèvre, Gorgonzola, Boursin</p>
                         <Badge variant="secondary">+1€</Badge>
                       </div>
                     </div>
