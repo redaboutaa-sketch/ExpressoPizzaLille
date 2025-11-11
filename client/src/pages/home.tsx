@@ -8,7 +8,7 @@ import pizza1 from "@assets/stock_images/delicious_pizza_a3fa41f6.jpg";
 import pizza2 from "@assets/stock_images/delicious_pizza_8a04627b.jpg";
 import pizzaImg from "@assets/stock_images/delicious_margherita_0b342b75.jpg";
 import pastaImg from "@assets/stock_images/fresh_pasta_penne_wi_f9afb6e3.jpg";
-import sandwichImg from "@assets/stock_images/grilled_panini_sandw_999dabe0.jpg";
+import sandwichImg from "@assets/image_1762847928645.png";
 import lasagnaImg from "@assets/stock_images/homemade_lasagna_bol_e141d6a3.jpg";
 import dessertImg from "@assets/stock_images/tiramisu_dessert_wit_52ca4fb3.jpg";
 import logo from "@assets/image_1762768142547.png";
@@ -228,9 +228,9 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Assiettes Pâtes */}
+              {/* Plats */}
               <div className="mb-16">
-                <h3 className="text-xl font-bold text-primary mb-4">Assiettes Pâtes + Escalopes de Poulet</h3>
+                <h3 className="text-xl font-bold text-primary mb-4">Plats</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   {[
                     { name: "Escalope Poulet à la Crème", price: "9€" },
