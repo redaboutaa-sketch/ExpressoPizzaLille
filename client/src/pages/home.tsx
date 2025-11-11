@@ -356,9 +356,9 @@ export default function Home() {
                     { name: "Eau", price: "1€" },
                     { name: "Café", price: "1,50€" },
                     { name: "Boissons 33cl", price: "1,50€" },
-                    { name: "Boissons 50cl", price: "1,50€" },
-                    { name: "Boissons 1,5L", price: "2,50€" },
-                    { name: "Boissons 2L", price: "3,70€" },
+                    { name: "Boissons 50cl", price: "2€" },
+                    { name: "Boissons 1,5L", price: "3€" },
+                    { name: "Boissons 2L", price: "3,50€" },
                     { name: "Tiramisu Maison (Caramel, Spéculos, Oreo Chocolat)", price: "2,80€" },
                     { name: "Häagen-Dazs 100ml", price: "3€" },
                   ].map((item, i) => (
