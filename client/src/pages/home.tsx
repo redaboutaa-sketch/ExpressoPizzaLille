@@ -277,47 +277,47 @@ export default function Home() {
               {/* Sandwich Chaud */}
               <div className="mb-16">
                 <h3 className="text-xl font-bold text-primary mb-4">Sandwich Chaud</h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {[
-                    { name: "Menu 1 (Kebab)", price: "7€", desc: "Seul 4.50€" },
-                    { name: "Brochetté de Poulet, Viande de Kebab, Kebab Classique", price: "Menu complet 8€" },
-                  ].map((item, i) => (
-                    <Card key={i} className="rounded-xl" data-testid={`card-hot-sandwich-${i}`}>
-                      <CardContent className="p-4">
-                        <div className="flex justify-between items-start mb-1">
-                          <p className="font-semibold text-sm">{item.name}</p>
-                          <Badge variant="secondary">{item.price}</Badge>
-                        </div>
-                        {item.desc && <p className="text-xs text-muted-foreground">{item.desc}</p>}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
+                <Card className="rounded-xl" data-testid="card-hot-sandwich">
+                  <CardContent className="p-4">
+                    <div className="flex justify-between items-start mb-2">
+                      <p className="font-semibold">Brochetté de Poulet, Viande de Kebab, Kebab Classique</p>
+                      <div className="flex gap-2 ml-4">
+                        <Badge variant="secondary" className="whitespace-nowrap">Seul 5,50€</Badge>
+                        <Badge variant="secondary" className="whitespace-nowrap">Menu 8,50€</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
 
               {/* Sandwich Roulé */}
               <div className="mb-16">
-                <h3 className="text-xl font-bold text-primary mb-4">Sandwich Roulé • Composez votre Roulé</h3>
+                <h3 className="text-xl font-bold text-primary mb-4">Compose ton Roulé</h3>
                 <Card className="rounded-xl" data-testid="card-compose-roule">
                   <CardContent className="p-4">
-                    <p className="font-semibold mb-2">5€</p>
-                    <div className="grid md:grid-cols-3 gap-3 text-sm">
+                    <div className="grid md:grid-cols-4 gap-4 text-sm mb-4">
                       <div>
-                        <p className="font-semibold text-primary mb-1">Viande</p>
-                        <p className="text-xs text-muted-foreground">Poulet, Merguez, Viande</p>
+                        <p className="font-semibold text-primary mb-2">Viande</p>
+                        <p className="text-xs text-muted-foreground">Poulet, Cuisse, Viande</p>
                       </div>
                       <div>
-                        <p className="font-semibold text-primary mb-1">Légumes</p>
-                        <p className="text-xs text-muted-foreground">Salade, Tomate, Oignon</p>
+                        <p className="font-semibold text-primary mb-2">Crudités</p>
+                        <p className="text-xs text-muted-foreground">Légumes</p>
                       </div>
                       <div>
-                        <p className="font-semibold text-primary mb-1">Sauce</p>
-                        <p className="text-xs text-muted-foreground">Algérienne, Samouraï, Ketchup, Mayonnaise, Américaine, Blanche, Harissa</p>
+                        <p className="font-semibold text-primary mb-2">Accompagnement</p>
+                        <p className="text-xs text-muted-foreground">Champignons, Pomme de terre</p>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-primary mb-2">Sauce</p>
+                        <p className="text-xs text-muted-foreground">Au choix</p>
                       </div>
                     </div>
                     <div className="mt-3 pt-3 border-t border-border">
-                      <p className="text-xs font-semibold">Extras disponibles:</p>
-                      <p className="text-xs text-muted-foreground">Merguez, Jambon, Lardon, Pomme de terre, Boursin, Gorgonzola, Œuf</p>
+                      <div className="flex justify-between items-center flex-wrap gap-2">
+                        <p className="text-xs font-semibold">Les extras: Viande hachée, Saumon fumé, Américaine, Samourain, Andalouse, Pitta</p>
+                        <Badge variant="secondary">+1€</Badge>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
