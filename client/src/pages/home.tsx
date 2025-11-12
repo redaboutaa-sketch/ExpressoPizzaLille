@@ -9,6 +9,7 @@ import pizza2 from "@assets/stock_images/delicious_pizza_8a04627b.jpg";
 import pizzaImg from "@assets/stock_images/delicious_margherita_0b342b75.jpg";
 import pastaImg from "@assets/stock_images/fresh_pasta_penne_wi_f9afb6e3.jpg";
 import sandwichImg from "@assets/image_1762847928645.png";
+import burgerImg from "@assets/image_1762932425205.png";
 import lasagnaImg from "@assets/stock_images/homemade_lasagna_bol_e141d6a3.jpg";
 import dessertImg from "@assets/stock_images/tiramisu_dessert_wit_52ca4fb3.jpg";
 import logo from "@assets/image_1762768142547.png";
@@ -65,7 +66,8 @@ export default function Home() {
       },
     ],
     makesOffer: [
-      { "@type": "Offer", name: "1 Pizza achetée = la 2e à -50%" },
+      { "@type": "Offer", name: "1 Pizza achetée = la 2e à -50% (livraison)" },
+      { "@type": "Offer", name: "1 Pizza achetée = 1 offerte (sur place / à emporter)" },
       { "@type": "Offer", name: "Livraison à partir de 15€" },
     ],
   };
@@ -228,22 +230,67 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Plats */}
+              {/* Burgers */}
               <div className="mb-16">
-                <h3 className="text-xl font-bold text-primary mb-4">Plats</h3>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                    <img src={burgerImg} alt="Burgers" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary">Burgers</h3>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4 mb-4">
                   {[
-                    { name: "Escalope Poulet à la Crème", price: "9€" },
-                    { name: "Escalope Milanaise (Pâtes + Escalope + Œuf)", price: "9€" },
-                  ].map((plate, i) => (
-                    <Card key={i} className="rounded-xl" data-testid={`card-pasta-plate-${i}`}>
-                      <CardContent className="p-4 flex justify-between items-center">
-                        <p className="font-semibold text-sm">{plate.name}</p>
-                        <Badge variant="secondary">{plate.price}</Badge>
+                    { 
+                      name: "Cheese", 
+                      desc: "Steak 45g, crudité, fromage sauce",
+                      prices: { seul: "5,50€", menu: "8,50€" }
+                    },
+                    { 
+                      name: "Fish Burger", 
+                      desc: "Poisson pané, fromage, crudité, sauce fish",
+                      prices: { seul: "5,50€", menu: "8,50€" }
+                    },
+                    { 
+                      name: "Chicken", 
+                      desc: "Poulet, crudité, fromage, sauce",
+                      prices: { seul: "5,50€", menu: "8,50€" }
+                    },
+                    { 
+                      name: "Tenders", 
+                      desc: "Tenders, crudité, fromage, sauce",
+                      prices: { seul: "6,00€", menu: "9,00€" }
+                    },
+                  ].map((burger, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-burger-${i}`}>
+                      <CardContent className="p-4">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <p className="font-semibold">{burger.name}</p>
+                            <p className="text-xs text-muted-foreground mt-1">{burger.desc}</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2 mt-2">
+                          <Badge variant="secondary">Seul {burger.prices.seul}</Badge>
+                          <Badge variant="secondary">Menu {burger.prices.menu}</Badge>
+                        </div>
                       </CardContent>
                     </Card>
                   ))}
                 </div>
+                <Card className="rounded-xl">
+                  <CardContent className="p-4">
+                    <p className="font-semibold text-sm mb-2">Suppléments</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="secondary">Galette PDT +1€</Badge>
+                      <Badge variant="secondary">Chèvre +1€</Badge>
+                      <Badge variant="secondary">Gorgonzola +1€</Badge>
+                      <Badge variant="secondary">Viande +2€</Badge>
+                      <Badge variant="secondary">Jambon dinde +2€</Badge>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
 
               {/* Sandwiches Section */}
@@ -390,9 +437,10 @@ export default function Home() {
               <h2 id="offres-title" className="text-3xl md:text-4xl font-bold text-primary" data-testid="text-offers-title">
                 Offres Spéciales
               </h2>
-              <div className="mt-10 grid md:grid-cols-2 gap-6">
+              <div className="mt-10 grid md:grid-cols-3 gap-6">
                 {[
-                  { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = la 2e à -50%", desc: "Valable tous les jours sur les pizzas à emporter." },
+                  { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = la 2e à -50%", desc: "En livraison uniquement." },
+                  { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = 1 offerte", desc: "Sur place ou à emporter." },
                   { icon: <UtensilsCrossed className="w-8 h-8 text-primary" />, title: "Livraison offerte", desc: "À partir de 15€ de commande sur Lille." },
                 ].map((o, i) => (
                   <Card key={i} className="rounded-2xl" data-testid={`card-offer-${i}`}>
