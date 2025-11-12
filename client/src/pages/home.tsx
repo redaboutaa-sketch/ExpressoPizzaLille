@@ -68,7 +68,6 @@ export default function Home() {
     makesOffer: [
       { "@type": "Offer", name: "1 Pizza achetée = la 2e à -50% (livraison)" },
       { "@type": "Offer", name: "1 Pizza achetée = 1 offerte (sur place / à emporter)" },
-      { "@type": "Offer", name: "Livraison à partir de 15€" },
     ],
   };
 
@@ -437,11 +436,10 @@ export default function Home() {
               <h2 id="offres-title" className="text-3xl md:text-4xl font-bold text-primary" data-testid="text-offers-title">
                 Offres Spéciales
               </h2>
-              <div className="mt-10 grid md:grid-cols-3 gap-6">
+              <div className="mt-10 grid md:grid-cols-2 gap-6">
                 {[
                   { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = la 2e à -50%", desc: "En livraison uniquement." },
                   { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = 1 offerte", desc: "Sur place ou à emporter." },
-                  { icon: <UtensilsCrossed className="w-8 h-8 text-primary" />, title: "Livraison offerte", desc: "À partir de 15€ de commande sur Lille." },
                 ].map((o, i) => (
                   <Card key={i} className="rounded-2xl" data-testid={`card-offer-${i}`}>
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0">
