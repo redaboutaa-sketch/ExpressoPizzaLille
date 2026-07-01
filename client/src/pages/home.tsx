@@ -152,59 +152,93 @@ export default function Home() {
                 {t("Toutes nos spécialités préparées avec des ingrédients frais", "All our specialties prepared with fresh ingredients")}
               </p>
 
-              {/* Pizzas Section */}
-              <div className="mb-16">
+              {/* Pizzas — infos générales */}
+              <div className="mb-10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30">
+                  <div className="relative h-32 w-32 rounded-xl overflow-hidden ring-2 ring-primary/30 shrink-0">
                     <img src={pizzaImg} alt="Pizzas" className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-primary">Nos Pizzas</h3>
-                    <p className="text-sm text-muted-foreground">Base sauce tomate ou crème fraîche • 3 tailles: 26cm, 31cm, 40cm</p>
+                    <h3 className="text-2xl font-bold text-primary">{t("Nos Pizzas", "Our Pizzas")}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{t("Pâte faite maison", "Homemade dough")} • {t("3 tailles", "3 sizes")}</p>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      <Badge variant="secondary">26 cm — 11 €</Badge>
+                      <Badge variant="secondary">31 cm — 15 €</Badge>
+                      <Badge variant="secondary">40 cm — 22 €</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">{t("Supplément ingrédient : 1 € / 1,50 € / 2 €", "Extra topping: 1 € / 1.50 € / 2 €")}</p>
                   </div>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              </div>
+
+              {/* Base sauce tomate */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="h-1 w-8 bg-primary rounded-full shrink-0" />
+                  <h3 className="text-xl font-bold">{t("Base sauce tomate", "Tomato sauce base")} <span className="text-primary ml-1">— 17 {t("pizzas", "pizzas")}</span></h3>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {[
-                    { name: "Margherita", desc: "Sauce tomate, Mozzarella, Basilic", prices: "11€ • 15€ • 22€" },
-                    { name: "Sicilienne", desc: "Sauce tomate, Mozzarella, Anchois, Câpres", prices: "11€ • 15€ • 22€" },
-                    { name: "Reine", desc: "Sauce tomate, Mozzarella, Jambon, Champignons", prices: "11€ • 15€ • 22€" },
-                    { name: "Royale", desc: "Sauce tomate, Mozzarella, Sauce BBQ, Viande hachée, Oignons, Champignons, Poivrons", prices: "11€ • 15€ • 22€" },
-                    { name: "Thon", desc: "Sauce tomate, Mozzarella, Thon, Oignons, Poivrons", prices: "11€ • 15€ • 22€" },
-                    { name: "Végétarienne", desc: "Sauce tomate, Mozzarella, Poivrons, Oignons, Champignons, Artichauts", prices: "11€ • 15€ • 22€" },
-                    { name: "4 Fromages", desc: "Sauce tomate, Mozzarella, Chèvre, Gorgonzola, Emmental, Oignon", prices: "11€ • 15€ • 22€" },
-                    { name: "Fruits de Mer", desc: "Sauce tomate, Mozzarella, Ail, Oignon, Fruits de mer", prices: "11€ • 15€ • 22€" },
-                    { name: "Bolognaise", desc: "Sauce tomate, Mozzarella, Sauce bolognaise, Viande hachée", prices: "11€ • 15€ • 22€" },
-                    { name: "Orientale", desc: "Sauce tomate, Mozzarella, Merguez, Poivrons, Oignons", prices: "11€ • 15€ • 22€" },
-                    { name: "Chicken", desc: "Sauce tomate, Mozzarella, Poulet, Oignons, Poivrons, Olives", prices: "11€ • 15€ • 22€" },
-                    { name: "Spéciale", desc: "Sauce tomate, Mozzarella, Merguez, Poulet, Chorizo, Œuf", prices: "11€ • 15€ • 22€" },
-                    { name: "Cannibale", desc: "Sauce tomate, Mozzarella, Bolognaise, Merguez, Jambon", prices: "11€ • 15€ • 22€" },
-                    { name: "Expresso", desc: "Sauce tomate, Mozzarella, Poulet, Œuf, Merguez, Oignons", prices: "11€ • 15€ • 22€" },
-                    { name: "Hawaïenne", desc: "Sauce tomate, Mozzarella, Jambon, Poulet, Ananas", prices: "11€ • 15€ • 22€" },
-                    { name: "Buffalo", desc: "Sauce tomate, Mozzarella, Boursin, Poulet fondant, Oignons, Sauce barbecue", prices: "11€ • 15€ • 22€" },
-                    { name: "Chef", desc: "Crème fraîche, Mozzarella, Viande hachée, Poulet, Pomme de terre, Oignons", prices: "11€ • 15€ • 22€" },
-                    { name: "Gorgonzola", desc: "Crème fraîche, Mozzarella, Gorgonzola", prices: "11€ • 15€ • 22€" },
-                    { name: "Maroilles", desc: "Crème fraîche, Mozzarella, Maroilles", prices: "11€ • 15€ • 22€" },
-                    { name: "Chèvre", desc: "Crème fraîche, Mozzarella, Chèvre, Miel, Sauce curry", prices: "11€ • 15€ • 22€" },
-                    { name: "Le Boursin", desc: "Crème fraîche, Mozzarella, Poulet, Boursin, Pomme de terre", prices: "11€ • 15€ • 22€" },
-                    { name: "Kebab", desc: "Crème fraîche, Mozzarella, Kebab, Pomme de terre", prices: "11€ • 15€ • 22€" },
-                    { name: "Saumon", desc: "Crème fraîche, Mozzarella, Saumon fumé", prices: "11€ • 15€ • 22€" },
-                    { name: "Latina", desc: "Crème fraîche, Mozzarella, Saumon, Pomme de terre", prices: "11€ • 15€ • 22€" },
-                    { name: "Tartiflette", desc: "Crème fraîche, Mozzarella, Jambon, Reblochon, Pomme de terre, Lardons, Oignons", prices: "11€ • 15€ • 22€" },
-                    { name: "Savoyarde", desc: "Crème fraîche, Mozzarella, Lardons, Reblochon, Oignons, Pomme de terre", prices: "11€ • 15€ • 22€" },
-                    { name: "Indienne", desc: "Crème fraîche, Mozzarella, Poulet tandoori, Oignons, Maïs, Sauce curry", prices: "11€ • 15€ • 22€" },
+                    { name: "Margherita",   desc: "Mozzarella, basilic" },
+                    { name: "Sicilienne",   desc: "Mozzarella, anchois, câpres, olives, origan" },
+                    { name: "Reine",        desc: "Mozzarella, jambon, champignon, origan" },
+                    { name: "Chicken",      desc: "Mozzarella, poulet, oignons, poivrons, olives" },
+                    { name: "Thon",         desc: "Mozzarella, thon, oignons, poivrons" },
+                    { name: "Végétarienne", desc: "Mozzarella, champignons, artichauts, olives, poivrons, oignons" },
+                    { name: "Bolognaise",   desc: "Mozzarella, sauce bolognaise à la viande hachée" },
+                    { name: "Hawaïenne",    desc: "Mozzarella, jambon, poulet, ananas, oignons, sauce curry" },
+                    { name: "Calzone",      desc: "Mozzarella, jambon, poivron, fromage, champignons" },
+                    { name: "Spéciale",     desc: "Mozzarella, merguez, oignons, chorizo, œuf" },
+                    { name: "Cannibale",    desc: "Mozzarella, bolognaise, merguez, jambon" },
+                    { name: "4 Fromages",   desc: "Mozzarella, chèvre, gorgonzola, emmental, origan" },
+                    { name: "Fruit de Mer", desc: "Mozzarella, fruit de mer, ail, origan" },
+                    { name: "Orientale",    desc: "Mozzarella, merguez, œuf, poivrons, oignons, origan" },
+                    { name: "Expresso",     desc: "Mozzarella, poulet, œuf, merguez, oignons, olives, champignons, poivrons" },
+                    { name: "Royale",       desc: "Mozzarella, sauce BBQ, viande hachée, oignons, champignons, olives" },
+                    { name: "Buffalo",      desc: "Mozzarella, boursin, poulet, merguez, oignons, sauce BBQ" },
                   ].map((pizza, i) => (
-                    <Card key={i} className="rounded-xl" data-testid={`card-pizza-${i}`}>
+                    <Card key={i} className="rounded-xl" data-testid={`card-tomate-${i}`}>
                       <CardContent className="p-4">
-                        <div className="flex justify-between items-start gap-2 mb-1">
-                          <h4 className="font-semibold text-primary">{pizza.name}</h4>
-                          <Badge variant="secondary" className="text-xs whitespace-nowrap">{pizza.prices}</Badge>
-                        </div>
+                        <h4 className="font-semibold text-primary mb-1">{pizza.name}</h4>
                         <p className="text-xs text-muted-foreground">{pizza.desc}</p>
                       </CardContent>
                     </Card>
                   ))}
                 </div>
-                <p className="text-xs text-center text-muted-foreground mt-4">+ Supplément ingrédients : 26cm (1€) • 31cm (1,50€) • 40cm (2€)</p>
+              </div>
+
+              {/* Base crème fraîche */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="h-1 w-8 bg-primary rounded-full shrink-0" />
+                  <h3 className="text-xl font-bold">{t("Base crème fraîche", "Fresh cream base")} <span className="text-primary ml-1">— 15 {t("pizzas", "pizzas")}</span></h3>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {[
+                    { name: "Saumon",       desc: "Mozzarella, saumon fumé, oignons, aneth" },
+                    { name: "Maroilles",    desc: "Mozzarella, maroilles" },
+                    { name: "Kebab",        desc: "Mozzarella, viande de kebab, oignons, pomme de terre, sauce blanche" },
+                    { name: "Chèvre",       desc: "Mozzarella, chèvre, miel, salade, noix" },
+                    { name: "Le Boursin",   desc: "Mozzarella, poulet, boursin, pomme de terre" },
+                    { name: "Gorgonzola",   desc: "Mozzarella, gorgonzola" },
+                    { name: "Burger",       desc: "Mozzarella, viande hachée, oignons, poivrons, sauce burger" },
+                    { name: "Chicken Thaï", desc: "Mozzarella, poulet, poivron, oignons, sauce chili thaï piquante" },
+                    { name: "La Figue",     desc: "Mozzarella, chèvre, miel, figues sèches" },
+                    { name: "Suprême",      desc: "Mozzarella, pomme de terre, viande hachée, oignons" },
+                    { name: "Chef",         desc: "Mozzarella, viande hachée, poulet, pomme de terre, oignons" },
+                    { name: "Latina",       desc: "Mozzarella, saumon fumé, pomme de terre, oignons" },
+                    { name: "Tartiflette",  desc: "Mozzarella, poulet, pomme de terre, oignon" },
+                    { name: "Savoyarde",    desc: "Mozzarella, lardon, oignon, pomme de terre" },
+                    { name: "Indienne",     desc: "Mozzarella, poulet, oignons, maïs, sauce curry" },
+                  ].map((pizza, i) => (
+                    <Card key={i} className="rounded-xl" data-testid={`card-creme-${i}`}>
+                      <CardContent className="p-4">
+                        <h4 className="font-semibold text-primary mb-1">{pizza.name}</h4>
+                        <p className="text-xs text-muted-foreground">{pizza.desc}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </div>
 
               {/* Pâtes Section */}

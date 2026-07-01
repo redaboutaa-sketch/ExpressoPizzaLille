@@ -1,0 +1,69 @@
+Voici l’extraction complète de la page visible du menu.
+
+## Infos générales
+
+| Taille |       Nom | Prix |
+| ------ | --------: | ---: |
+| 26 cm  |   Normale | 11 € |
+| 31 cm  |    Grande | 15 € |
+| 40 cm  | Familiale | 22 € |
+
+**Ingrédient supplémentaire :**
+
+| Taille    | Prix supplément |
+| --------- | --------------: |
+| Normale   |             1 € |
+| Grande    |          1,50 € |
+| Familiale |             2 € |
+
+---
+
+# Base sauce tomate
+
+**Pâte faite maison**
+
+| Pizza        | Ingrédients                                                              |
+| ------------ | ------------------------------------------------------------------------ |
+| Margherita   | Mozzarella, basilic                                                      |
+| Sicilienne   | Mozzarella, anchois, câpres, olives, origan                              |
+| Reine        | Mozzarella, jambon, champignon, origan                                   |
+| Chicken      | Mozzarella, poulet, oignons, poivrons, olives                            |
+| Thon         | Mozzarella, thon, oignons, poivrons                                      |
+| Végétarienne | Mozzarella, champignons, artichauts, olives, poivrons, oignons           |
+| Bolognaise   | Mozzarella, sauce bolognaise à la viande hachée                          |
+| Hawaïenne    | Mozzarella, jambon, poulet, ananas, oignons, sauce curry                 |
+| Calzone      | Mozzarella, jambon, poivron, fromage, champignons                        |
+| Spéciale     | Mozzarella, merguez, oignons, chorizo, œuf                               |
+| Cannibale    | Mozzarella, bolognaise, merguez, jambon                                  |
+| 4 Fromages   | Mozzarella, chèvre, gorgonzola, emmental, origan                         |
+| Fruit de Mer | Mozzarella, fruit de mer, ail, origan                                    |
+| Orientale    | Mozzarella, merguez, œuf, poivrons, oignons, origan                      |
+| Expresso     | Mozzarella, poulet, œuf, merguez, oignons, olives, champignons, poivrons |
+| Royale       | Mozzarella, sauce BBQ, viande hachée, oignons, champignons, olives       |
+| Buffalo      | Mozzarella, boursin, poulet, merguez, oignons, sauce BBQ                 |
+
+---
+
+# Base crème fraîche
+
+**Pâte faite maison**
+
+| Pizza        | Ingrédients                                                         |
+| ------------ | ------------------------------------------------------------------- |
+| Saumon       | Mozzarella, saumon fumé, oignons, aneth                             |
+| Maroilles    | Mozzarella, maroilles                                               |
+| Kebab        | Mozzarella, viande de kebab, oignons, pomme de terre, sauce blanche |
+| Chèvre       | Mozzarella, chèvre, miel, salade, noix                              |
+| Le Boursin   | Mozzarella, poulet, boursin, pomme de terre                         |
+| Gorgonzola   | Mozzarella, gorgonzola                                              |
+| Burger       | Mozzarella, viande hachée, oignons, poivrons, sauce burger          |
+| Chicken Thaï | Mozzarella, poulet, poivron, oignons, sauce chili thaï piquante     |
+| La Figue     | Mozzarella, chèvre, miel, figues sèches                             |
+| Suprême      | Mozzarella, pomme de terre, viande hachée, oignons                  |
+| Chef         | Mozzarella, viande hachée, poulet, pomme de terre, oignons          |
+| Latina       | Mozzarella, saumon fumé, pomme de terre, oignons                    |
+| Tartiflette  | Mozzarella, poulet, pomme de terre, oignon                          |
+| Savoyarde    | Mozzarella, lardon, oignon, pomme de terre                          |
+| Indienne     | Mozzarella, poulet, oignons, maïs, sauce curry                      |
+
+La page de droite est coupée sur la photo, donc je n’ai extrait que la page principale bien visible.

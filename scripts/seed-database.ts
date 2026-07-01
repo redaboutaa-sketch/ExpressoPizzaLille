@@ -13,9 +13,9 @@ const db = drizzle(pool);
 async function seed() {
   console.log("Seeding database...");
 
-  const hashedPassword = await bcrypt.hash("admin123", 10);
+  const hashedPassword = await bcrypt.hash("Samiradmin2026", 10);
   await db.insert(users).values({ username: "admin", password: hashedPassword, isAdmin: true }).onConflictDoNothing();
-  console.log("Admin user ready (username: admin, password: admin123)");
+  console.log("Admin user ready");
 
   const categoryDefs = [
     { name: "pizzas-tomate", nameFr: "Pizzas Sauce Tomate", nameEn: "Tomato Sauce Pizzas", order: 1 },
@@ -29,7 +29,6 @@ async function seed() {
   for (const cat of categoryDefs) {
     await db.insert(menuCategories).values(cat).onConflictDoNothing();
   }
-  console.log("Categories ready");
 
   const allCategories = await db.select().from(menuCategories);
   const getCatId = (name: string) => allCategories.find((c) => c.name === name)!.id;
@@ -45,79 +44,80 @@ async function seed() {
   await db.delete(menuItems).where(eq(menuItems.categoryId, burgerCatId));
   await db.delete(menuItems).where(eq(menuItems.categoryId, roulesCatId));
   await db.delete(menuItems).where(eq(menuItems.categoryId, dessertsCatId));
-  console.log("Old items cleared");
+
+  const mk = (fr: string, en: string, dfr: string, den: string, price: string, order: number) => ({
+    nameFr: fr, nameEn: en, name: fr, description: dfr, descriptionFr: dfr, descriptionEn: den,
+    price, imageUrl: null, available: true, order,
+  });
 
   const tomatePizzas = [
-    { name: "Margherita", nameFr: "Margherita", nameEn: "Margherita", description: "Mozzarella, Basilic", descriptionFr: "Mozzarella, Basilic", descriptionEn: "Mozzarella, Basil", price: "11.00", order: 1 },
-    { name: "Sicilienne", nameFr: "Sicilienne", nameEn: "Sicilian", description: "Mozzarella, Anchois, Câpres, Olives, Origan", descriptionFr: "Mozzarella, Anchois, Câpres, Olives, Origan", descriptionEn: "Mozzarella, Anchovies, Capers, Olives, Oregano", price: "11.00", order: 2 },
-    { name: "Reine", nameFr: "Reine", nameEn: "Queen", description: "Mozzarella, Jambon, Champignon, Origan", descriptionFr: "Mozzarella, Jambon, Champignon, Origan", descriptionEn: "Mozzarella, Ham, Mushroom, Oregano", price: "11.00", order: 3 },
-    { name: "Chicken", nameFr: "Chicken", nameEn: "Chicken", description: "Mozzarella, Poulet, Oignons, Poivrons, Olives", descriptionFr: "Mozzarella, Poulet, Oignons, Poivrons, Olives", descriptionEn: "Mozzarella, Chicken, Onions, Peppers, Olives", price: "11.00", order: 4 },
-    { name: "Thon", nameFr: "Thon", nameEn: "Tuna", description: "Mozzarella, Thon, Oignons, Poivrons", descriptionFr: "Mozzarella, Thon, Oignons, Poivrons", descriptionEn: "Mozzarella, Tuna, Onions, Peppers", price: "11.00", order: 5 },
-    { name: "Végétarienne", nameFr: "Végétarienne", nameEn: "Vegetarian", description: "Mozzarella, Champignons, Artichauts, Olives, Poivrons, Oignons", descriptionFr: "Mozzarella, Champignons, Artichauts, Olives, Poivrons, Oignons", descriptionEn: "Mozzarella, Mushrooms, Artichokes, Olives, Peppers, Onions", price: "11.00", order: 6 },
-    { name: "Bolognaise", nameFr: "Bolognaise", nameEn: "Bolognese", description: "Mozzarella, Sauce Bolognaise à la Viande Hachée", descriptionFr: "Mozzarella, Sauce Bolognaise à la Viande Hachée", descriptionEn: "Mozzarella, Bolognese Sauce with Ground Beef", price: "11.00", order: 7 },
-    { name: "Hawaïenne", nameFr: "Hawaïenne", nameEn: "Hawaiian", description: "Mozzarella, Jambon, Poulet, Ananas, Oignons, Sauce Curry", descriptionFr: "Mozzarella, Jambon, Poulet, Ananas, Oignons, Sauce Curry", descriptionEn: "Mozzarella, Ham, Chicken, Pineapple, Onions, Curry Sauce", price: "11.00", order: 8 },
-    { name: "Calzone", nameFr: "Calzone", nameEn: "Calzone", description: "Mozzarella, Jambon, Poivron, Fromage, Champignons", descriptionFr: "Mozzarella, Jambon, Poivron, Fromage, Champignons", descriptionEn: "Mozzarella, Ham, Pepper, Cheese, Mushrooms", price: "11.00", order: 9 },
-    { name: "Spéciale", nameFr: "Spéciale", nameEn: "Special", description: "Mozzarella, Merguez, Oignons, Chorizo, Oeuf", descriptionFr: "Mozzarella, Merguez, Oignons, Chorizo, Oeuf", descriptionEn: "Mozzarella, Merguez, Onions, Chorizo, Egg", price: "11.00", order: 10 },
-    { name: "Cannibale", nameFr: "Cannibale", nameEn: "Cannibal", description: "Mozzarella, Bolognaise, Merguez, Jambon", descriptionFr: "Mozzarella, Bolognaise, Merguez, Jambon", descriptionEn: "Mozzarella, Bolognese, Merguez, Ham", price: "11.00", order: 11 },
-    { name: "4 Fromages", nameFr: "4 Fromages", nameEn: "4 Cheeses", description: "Mozzarella, Chèvres, Gorgonzola, Emmental, Origan", descriptionFr: "Mozzarella, Chèvres, Gorgonzola, Emmental, Origan", descriptionEn: "Mozzarella, Goat Cheese, Gorgonzola, Emmental, Oregano", price: "11.00", order: 12 },
-    { name: "Fruit de Mer", nameFr: "Fruit de Mer", nameEn: "Seafood", description: "Mozzarella, Fruit de Mer, Ail, Origan", descriptionFr: "Mozzarella, Fruit de Mer, Ail, Origan", descriptionEn: "Mozzarella, Seafood, Garlic, Oregano", price: "11.00", order: 13 },
-    { name: "Orientale", nameFr: "Orientale", nameEn: "Oriental", description: "Mozzarella, Merguez, Oeuf, Poivrons, Oignons, Origan", descriptionFr: "Mozzarella, Merguez, Oeuf, Poivrons, Oignons, Origan", descriptionEn: "Mozzarella, Merguez, Egg, Peppers, Onions, Oregano", price: "11.00", order: 14 },
-    { name: "Expresso", nameFr: "Expresso", nameEn: "Expresso", description: "Mozzarella, Poulet, Oeuf, Merguez, Oignons, Olives, Champignons, Poivrons", descriptionFr: "Mozzarella, Poulet, Oeuf, Merguez, Oignons, Olives, Champignons, Poivrons", descriptionEn: "Mozzarella, Chicken, Egg, Merguez, Onions, Olives, Mushrooms, Peppers", price: "11.00", order: 15 },
-    { name: "Royale", nameFr: "Royale", nameEn: "Royal", description: "Mozzarella, Sauce BBQ, Viande Hachée, Buffalo, Champignons, Olives", descriptionFr: "Mozzarella, Sauce BBQ, Viande Hachée, Buffalo, Champignons, Olives", descriptionEn: "Mozzarella, BBQ Sauce, Ground Beef, Buffalo, Mushrooms, Olives", price: "11.00", order: 16 },
-    { name: "Buffalo", nameFr: "Buffalo", nameEn: "Buffalo", description: "Mozzarella, Boursin, Poulet, Merguez, Oignons, Sauce BBQ", descriptionFr: "Mozzarella, Boursin, Poulet, Merguez, Oignons, Sauce BBQ", descriptionEn: "Mozzarella, Boursin, Chicken, Merguez, Onions, BBQ Sauce", price: "11.00", order: 17 },
-  ].map(p => ({ ...p, categoryId: tomateCatId, imageUrl: null, available: true }));
+    mk("Margherita",   "Margherita",  "Mozzarella, basilic",                                                           "Mozzarella, basil",                                                         "11.00", 1),
+    mk("Sicilienne",   "Sicilian",    "Mozzarella, anchois, câpres, olives, origan",                                   "Mozzarella, anchovies, capers, olives, oregano",                            "11.00", 2),
+    mk("Reine",        "Queen",       "Mozzarella, jambon, champignon, origan",                                        "Mozzarella, ham, mushroom, oregano",                                        "11.00", 3),
+    mk("Chicken",      "Chicken",     "Mozzarella, poulet, oignons, poivrons, olives",                                 "Mozzarella, chicken, onions, peppers, olives",                              "11.00", 4),
+    mk("Thon",         "Tuna",        "Mozzarella, thon, oignons, poivrons",                                           "Mozzarella, tuna, onions, peppers",                                         "11.00", 5),
+    mk("Végétarienne", "Vegetarian",  "Mozzarella, champignons, artichauts, olives, poivrons, oignons",                "Mozzarella, mushrooms, artichokes, olives, peppers, onions",                "11.00", 6),
+    mk("Bolognaise",   "Bolognese",   "Mozzarella, sauce bolognaise à la viande hachée",                               "Mozzarella, bolognese sauce with ground beef",                              "11.00", 7),
+    mk("Hawaïenne",    "Hawaiian",    "Mozzarella, jambon, poulet, ananas, oignons, sauce curry",                      "Mozzarella, ham, chicken, pineapple, onions, curry sauce",                  "11.00", 8),
+    mk("Calzone",      "Calzone",     "Mozzarella, jambon, poivron, fromage, champignons",                             "Mozzarella, ham, pepper, cheese, mushrooms",                                "11.00", 9),
+    mk("Spéciale",     "Special",     "Mozzarella, merguez, oignons, chorizo, œuf",                                    "Mozzarella, merguez, onions, chorizo, egg",                                 "11.00", 10),
+    mk("Cannibale",    "Cannibal",    "Mozzarella, bolognaise, merguez, jambon",                                       "Mozzarella, bolognese, merguez, ham",                                       "11.00", 11),
+    mk("4 Fromages",   "4 Cheeses",   "Mozzarella, chèvre, gorgonzola, emmental, origan",                              "Mozzarella, goat cheese, gorgonzola, emmental, oregano",                    "11.00", 12),
+    mk("Fruit de Mer", "Seafood",     "Mozzarella, fruit de mer, ail, origan",                                         "Mozzarella, seafood, garlic, oregano",                                      "11.00", 13),
+    mk("Orientale",    "Oriental",    "Mozzarella, merguez, œuf, poivrons, oignons, origan",                           "Mozzarella, merguez, egg, peppers, onions, oregano",                        "11.00", 14),
+    mk("Expresso",     "Expresso",    "Mozzarella, poulet, œuf, merguez, oignons, olives, champignons, poivrons",      "Mozzarella, chicken, egg, merguez, onions, olives, mushrooms, peppers",     "11.00", 15),
+    mk("Royale",       "Royal",       "Mozzarella, sauce BBQ, viande hachée, oignons, champignons, olives",            "Mozzarella, BBQ sauce, ground beef, onions, mushrooms, olives",             "11.00", 16),
+    mk("Buffalo",      "Buffalo",     "Mozzarella, boursin, poulet, merguez, oignons, sauce BBQ",                      "Mozzarella, boursin, chicken, merguez, onions, BBQ sauce",                  "11.00", 17),
+  ].map(p => ({ ...p, categoryId: tomateCatId }));
 
   const cremePizzas = [
-    { name: "Saumon", nameFr: "Saumon", nameEn: "Salmon", description: "Mozzarella, Saumon Fumé, Oignons, Aneth", descriptionFr: "Mozzarella, Saumon Fumé, Oignons, Aneth", descriptionEn: "Mozzarella, Smoked Salmon, Onions, Dill", price: "11.00", order: 1 },
-    { name: "Mardilles", nameFr: "Mardilles", nameEn: "Mardilles", description: "Mozzarella, Maroilles", descriptionFr: "Mozzarella, Maroilles", descriptionEn: "Mozzarella, Maroilles Cheese", price: "11.00", order: 2 },
-    { name: "Kebab", nameFr: "Kebab", nameEn: "Kebab", description: "Mozzarella, Viande de Kebab, Oignons, Pomme de Terre, Sauce Blanche", descriptionFr: "Mozzarella, Viande de Kebab, Oignons, Pomme de Terre, Sauce Blanche", descriptionEn: "Mozzarella, Kebab Meat, Onions, Potato, White Sauce", price: "11.00", order: 3 },
-    { name: "Chèvre", nameFr: "Chèvre", nameEn: "Goat Cheese", description: "Mozzarella, Chèvre, Miel, Salade, Noix", descriptionFr: "Mozzarella, Chèvre, Miel, Salade, Noix", descriptionEn: "Mozzarella, Goat Cheese, Honey, Salad, Walnuts", price: "11.00", order: 4 },
-    { name: "Le Boursin", nameFr: "Le Boursin", nameEn: "The Boursin", description: "Mozzarella, Boursin, Pomme de Terre", descriptionFr: "Mozzarella, Boursin, Pomme de Terre", descriptionEn: "Mozzarella, Boursin, Potato", price: "11.00", order: 5 },
-    { name: "Gorgonzola", nameFr: "Gorgonzola", nameEn: "Gorgonzola", description: "Mozzarella, Gorgonzola", descriptionFr: "Mozzarella, Gorgonzola", descriptionEn: "Mozzarella, Gorgonzola", price: "11.00", order: 6 },
-    { name: "Burger", nameFr: "Burger", nameEn: "Burger", description: "Mozzarella, Viande Hachée, Oignons, Poivrons, Sauce Burger", descriptionFr: "Mozzarella, Viande Hachée, Oignons, Poivrons, Sauce Burger", descriptionEn: "Mozzarella, Ground Beef, Onions, Peppers, Burger Sauce", price: "11.00", order: 7 },
-    { name: "Chicken Thaï", nameFr: "Chicken Thaï", nameEn: "Thai Chicken", description: "Mozzarella, Poulet, Poivron, Oignons, Sauce Chili Thaï Piquante", descriptionFr: "Mozzarella, Poulet, Poivron, Oignons, Sauce Chili Thaï Piquante", descriptionEn: "Mozzarella, Chicken, Pepper, Onions, Spicy Thai Chili Sauce", price: "11.00", order: 8 },
-    { name: "La Figue", nameFr: "La Figue", nameEn: "The Fig", description: "Mozzarella, Chèvre Miel, Figues Sèches", descriptionFr: "Mozzarella, Chèvre Miel, Figues Sèches", descriptionEn: "Mozzarella, Honey Goat Cheese, Dried Figs", price: "11.00", order: 9 },
-    { name: "Suprême", nameFr: "Suprême", nameEn: "Supreme", description: "Mozzarella, Pomme de Terre, Viande Hachée, Oignons", descriptionFr: "Mozzarella, Pomme de Terre, Viande Hachée, Oignons", descriptionEn: "Mozzarella, Potato, Ground Beef, Onions", price: "11.00", order: 10 },
-    { name: "Chef", nameFr: "Chef", nameEn: "Chef", description: "Mozzarella, Viande Hachée, Poulet, Pomme de Terre, Oignons", descriptionFr: "Mozzarella, Viande Hachée, Poulet, Pomme de Terre, Oignons", descriptionEn: "Mozzarella, Ground Beef, Chicken, Potato, Onions", price: "11.00", order: 11 },
-    { name: "Latina", nameFr: "Latina", nameEn: "Latina", description: "Mozzarella, Saumon Fumé, Pomme de Terre, Oignons", descriptionFr: "Mozzarella, Saumon Fumé, Pomme de Terre, Oignons", descriptionEn: "Mozzarella, Smoked Salmon, Potato, Onions", price: "11.00", order: 12 },
-    { name: "Tartiflette", nameFr: "Tartiflette", nameEn: "Tartiflette", description: "Mozzarella, Poulet, Pomme de Terre, Oignon, Reblochon", descriptionFr: "Mozzarella, Poulet, Pomme de Terre, Oignon, Reblochon", descriptionEn: "Mozzarella, Chicken, Potato, Onion, Reblochon", price: "11.00", order: 13 },
-    { name: "Savoyarde", nameFr: "Savoyarde", nameEn: "Savoyard", description: "Mozzarella, Lardon, Oignon, Pomme de Terre", descriptionFr: "Mozzarella, Lardon, Oignon, Pomme de Terre", descriptionEn: "Mozzarella, Bacon, Onion, Potato", price: "11.00", order: 14 },
-    { name: "Indienne", nameFr: "Indienne", nameEn: "Indian", description: "Mozzarella, Poulet, Oignons, Maïs, Sauce Curry", descriptionFr: "Mozzarella, Poulet, Oignons, Maïs, Sauce Curry", descriptionEn: "Mozzarella, Chicken, Onions, Corn, Curry Sauce", price: "11.00", order: 15 },
-  ].map(p => ({ ...p, categoryId: cremeCatId, imageUrl: null, available: true }));
+    mk("Saumon",       "Salmon",      "Mozzarella, saumon fumé, oignons, aneth",                                       "Mozzarella, smoked salmon, onions, dill",                                   "11.00", 1),
+    mk("Maroilles",    "Maroilles",   "Mozzarella, maroilles",                                                         "Mozzarella, maroilles cheese",                                              "11.00", 2),
+    mk("Kebab",        "Kebab",       "Mozzarella, viande de kebab, oignons, pomme de terre, sauce blanche",           "Mozzarella, kebab meat, onions, potato, white sauce",                       "11.00", 3),
+    mk("Chèvre",       "Goat Cheese", "Mozzarella, chèvre, miel, salade, noix",                                        "Mozzarella, goat cheese, honey, salad, walnuts",                            "11.00", 4),
+    mk("Le Boursin",   "The Boursin", "Mozzarella, poulet, boursin, pomme de terre",                                   "Mozzarella, chicken, boursin, potato",                                      "11.00", 5),
+    mk("Gorgonzola",   "Gorgonzola",  "Mozzarella, gorgonzola",                                                        "Mozzarella, gorgonzola",                                                    "11.00", 6),
+    mk("Burger",       "Burger",      "Mozzarella, viande hachée, oignons, poivrons, sauce burger",                    "Mozzarella, ground beef, onions, peppers, burger sauce",                    "11.00", 7),
+    mk("Chicken Thaï", "Thai Chicken","Mozzarella, poulet, poivron, oignons, sauce chili thaï piquante",               "Mozzarella, chicken, pepper, onions, spicy Thai chili sauce",               "11.00", 8),
+    mk("La Figue",     "The Fig",     "Mozzarella, chèvre, miel, figues sèches",                                       "Mozzarella, goat cheese, honey, dried figs",                                "11.00", 9),
+    mk("Suprême",      "Supreme",     "Mozzarella, pomme de terre, viande hachée, oignons",                            "Mozzarella, potato, ground beef, onions",                                   "11.00", 10),
+    mk("Chef",         "Chef",        "Mozzarella, viande hachée, poulet, pomme de terre, oignons",                    "Mozzarella, ground beef, chicken, potato, onions",                          "11.00", 11),
+    mk("Latina",       "Latina",      "Mozzarella, saumon fumé, pomme de terre, oignons",                              "Mozzarella, smoked salmon, potato, onions",                                 "11.00", 12),
+    mk("Tartiflette",  "Tartiflette", "Mozzarella, poulet, pomme de terre, oignon",                                    "Mozzarella, chicken, potato, onion",                                        "11.00", 13),
+    mk("Savoyarde",    "Savoyard",    "Mozzarella, lardon, oignon, pomme de terre",                                    "Mozzarella, bacon, onion, potato",                                          "11.00", 14),
+    mk("Indienne",     "Indian",      "Mozzarella, poulet, oignons, maïs, sauce curry",                                "Mozzarella, chicken, onions, corn, curry sauce",                            "11.00", 15),
+  ].map(p => ({ ...p, categoryId: cremeCatId }));
 
   await db.insert(menuItems).values([...tomatePizzas, ...cremePizzas]);
-  console.log(`Created ${tomatePizzas.length} sauce tomate + ${cremePizzas.length} crème fraîche pizzas`);
 
   const burgerItems = [
-    { categoryId: burgerCatId, name: "Cheese Burger", nameFr: "Cheese Burger", nameEn: "Cheese Burger", description: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionFr: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionEn: "Solo 5,50€ | Menu 8,50€", price: "5.50", imageUrl: null, available: true, order: 1 },
-    { categoryId: burgerCatId, name: "Fish Burger", nameFr: "Fish Burger", nameEn: "Fish Burger", description: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionFr: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionEn: "Solo 5,50€ | Menu 8,50€", price: "5.50", imageUrl: null, available: true, order: 2 },
-    { categoryId: burgerCatId, name: "Chicken Burger", nameFr: "Chicken Burger", nameEn: "Chicken Burger", description: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionFr: "Seul 5,50€ | Menu 8,50€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionEn: "Solo 5,50€ | Menu 8,50€", price: "5.50", imageUrl: null, available: true, order: 3 },
-    { categoryId: burgerCatId, name: "Tenders Burger", nameFr: "Tenders Burger", nameEn: "Tenders Burger", description: "Seul 6,00€ | Menu 9,00€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionFr: "Seul 6,00€ | Menu 9,00€ - Supplément: Galette PDT / Chèvre / Gorgonzola +1€ | Viande / Jambon dinde +2€", descriptionEn: "Solo 6,00€ | Menu 9,00€", price: "6.00", imageUrl: null, available: true, order: 4 },
+    { ...mk("Cheese Burger",  "Cheese Burger",  "Seul 5,50€ | Menu 8,50€ — Steak, fromage, crudités, sauce",                       "Solo 5,50€ | Menu 8,50€ — Steak, cheese, salad, sauce",   "5.50", 1), categoryId: burgerCatId },
+    { ...mk("Fish Burger",    "Fish Burger",    "Seul 5,50€ | Menu 8,50€ — Poisson pané, fromage, crudités, sauce fish",           "Solo 5,50€ | Menu 8,50€ — Breaded fish, cheese, salad",   "5.50", 2), categoryId: burgerCatId },
+    { ...mk("Chicken Burger", "Chicken Burger", "Seul 5,50€ | Menu 8,50€ — Poulet, fromage, crudités, sauce",                      "Solo 5,50€ | Menu 8,50€ — Chicken, cheese, salad, sauce", "5.50", 3), categoryId: burgerCatId },
+    { ...mk("Tenders Burger", "Tenders Burger", "Seul 6,00€ | Menu 9,00€ — Tenders, fromage, crudités, sauce",                     "Solo 6,00€ | Menu 9,00€ — Tenders, cheese, salad, sauce", "6.00", 4), categoryId: burgerCatId },
   ];
   await db.insert(menuItems).values(burgerItems);
-  console.log("4 burger items created");
 
   await db.insert(menuItems).values([{
-    categoryId: roulesCatId, name: "Compose ton Roulé", nameFr: "Compose ton Roulé", nameEn: "Build Your Wrap",
-    description: "6€ - Viande: Poulet / Kebab / Viande Hachée | 2 légumes au choix | Sauce au choix | Extra +1€",
-    descriptionFr: "6€ - Viande: Poulet / Kebab / Viande Hachée | 2 légumes au choix | Sauce au choix | Extra +1€",
-    descriptionEn: "6€ - Meat: Chicken / Kebab / Ground Beef | 2 vegetables of your choice | Sauce of your choice | Extra +1€",
-    price: "6.00", imageUrl: null, available: true, order: 1,
+    ...mk("Compose ton Roulé", "Build Your Wrap",
+      "6€ — Viande: Poulet / Kebab / Viande Hachée | 2 légumes au choix | Sauce au choix | Extra +1€",
+      "6€ — Meat: Chicken / Kebab / Ground Beef | 2 vegetables of your choice | Sauce of your choice | Extra +1€",
+      "6.00", 1),
+    categoryId: roulesCatId,
   }]);
-  console.log("Roulé item created");
 
   await db.insert(menuItems).values([{
-    categoryId: dessertsCatId, name: "Tiramisu", nameFr: "Tiramisu", nameEn: "Tiramisu",
-    description: "Dessert italien traditionnel au café", descriptionFr: "Dessert italien traditionnel au café", descriptionEn: "Traditional Italian coffee dessert",
-    price: "5.50", imageUrl: null, available: true, order: 1,
+    ...mk("Tiramisu", "Tiramisu",
+      "Dessert italien traditionnel au café — Caramel, Spéculos ou Oreo Chocolat",
+      "Traditional Italian coffee dessert — Caramel, Speculoos or Chocolate Oreo",
+      "5.50", 1),
+    categoryId: dessertsCatId,
   }]);
-  console.log("Tiramisu created");
 
-  const finalItems = await db.select().from(menuItems);
-  console.log(`\nTotal items: ${finalItems.length}`);
-  console.log("Database seeded successfully!");
+  const total = await db.select().from(menuItems);
+  console.log(`Done — ${total.length} items seeded.`);
   await pool.end();
   process.exit(0);
 }
 
-seed().catch(e => { console.error("Seeding failed:", e); process.exit(1); });
+seed().catch(e => { console.error(e); process.exit(1); });
