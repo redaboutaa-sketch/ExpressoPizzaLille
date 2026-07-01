@@ -3,7 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { setupAuth } from "./auth";
 import { DbStorage } from "./storage";
-import bcrypt from "bcryptjs";
+import { ensureAdminUser, ensureSeedData } from "./ensure-seed";
 
 const app = express();
 const storage = new DbStorage();
@@ -52,22 +52,9 @@ app.use((req, res, next) => {
   next();
 });
 
-async function ensureAdminUser() {
-  try {
-    const existing = await storage.getUserByUsername("admin");
-    if (!existing) {
-      const hash = await bcrypt.hash("Samiradmin2026", 10);
-      const newAdmin = await storage.createUser({ username: "admin", password: hash });
-      await storage.makeUserAdmin(newAdmin.id);
-      log("Admin user created automatically");
-    }
-  } catch (e) {
-    log("Warning: could not ensure admin user — " + String(e));
-  }
-}
-
 (async () => {
-  await ensureAdminUser();
+  await ensureAdminUser(storage, log);
+  await ensureSeedData(log);
   const server = await registerRoutes(app, storage);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
