@@ -62,6 +62,7 @@ export default function Login() {
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 data-testid="input-username"
+                className="bg-white text-neutral-900 placeholder:text-neutral-400"
               />
             </div>
             <div className="space-y-2">
@@ -74,6 +75,7 @@ export default function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 data-testid="input-password"
+                className="bg-white text-neutral-900 placeholder:text-neutral-400"
               />
             </div>
             <Button
