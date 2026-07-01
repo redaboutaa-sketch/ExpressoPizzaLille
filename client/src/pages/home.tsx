@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MobileMenu } from "@/components/mobile-menu";
+import { LanguageToggle } from "@/components/language-toggle";
+import { useLang } from "@/contexts/language-context";
 import pizzaHero from "@assets/stock_images/delicious_pizza_8ee5688e.jpg";
 import pizza1 from "@assets/stock_images/delicious_pizza_a3fa41f6.jpg";
 import pizza2 from "@assets/stock_images/delicious_pizza_8a04627b.jpg";
@@ -34,6 +36,7 @@ const Section = ({ id, children, className = "" }: { id: string; children: React
 
 export default function Home() {
   const gallery = [pizza1, pizza2, pizzaHero];
+  const { t } = useLang();
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
@@ -84,12 +87,13 @@ export default function Home() {
               <span className="sr-only">Expresso Pizza Lille</span>
             </a>
             <nav className="hidden md:flex items-center gap-8 text-sm" data-testid="nav-main">
-              <a href="#menu" className="hover:text-primary transition-colors" data-testid="link-menu">Menu</a>
-              <a href="#offres" className="hover:text-primary transition-colors" data-testid="link-offers">Offres</a>
-              <a href="#galerie" className="hover:text-primary transition-colors" data-testid="link-gallery">Galerie</a>
+              <a href="#menu" className="hover:text-primary transition-colors" data-testid="link-menu">{t("Menu", "Menu")}</a>
+              <a href="#offres" className="hover:text-primary transition-colors" data-testid="link-offers">{t("Offres", "Offers")}</a>
+              <a href="#galerie" className="hover:text-primary transition-colors" data-testid="link-gallery">{t("Galerie", "Gallery")}</a>
               <a href="#contact" className="hover:text-primary transition-colors" data-testid="link-contact">Contact</a>
             </nav>
             <div className="flex items-center gap-2">
+              <LanguageToggle />
               <Button asChild className="rounded-2xl hidden sm:flex" variant="default" data-testid="button-call-header">
                 <a href={`tel:${RESTO.phone}`}>
                   <Phone className="mr-2 h-4 w-4" />
@@ -97,7 +101,7 @@ export default function Home() {
                 </a>
               </Button>
               <Button asChild className="rounded-2xl sm:hidden" size="icon" variant="default" data-testid="button-call-header-mobile">
-                <a href={`tel:${RESTO.phone}`} aria-label="Appeler le restaurant">
+                <a href={`tel:${RESTO.phone}`} aria-label={t("Appeler le restaurant", "Call the restaurant")}>
                   <Phone className="h-4 w-4" />
                 </a>
               </Button>
@@ -118,13 +122,16 @@ export default function Home() {
                 Expresso Pizza Lille
               </h1>
               <p className="mt-4 text-lg text-neutral-200 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-                Pizzas artisanales, pâtes fraîches et sandwichs gourmands — sur place, à emporter ou en livraison.
+                {t(
+                  "Pizzas artisanales, pâtes fraîches et sandwichs gourmands — sur place, à emporter ou en livraison.",
+                  "Artisan pizzas, fresh pasta and gourmet sandwiches — dine in, takeaway or delivery."
+                )}
               </p>
               <div className="mt-6 flex justify-center gap-3 flex-wrap">
                 <Button asChild size="lg" className="rounded-2xl" variant="default" data-testid="button-order-hero">
                   <a href={`tel:${RESTO.phone}`}>
                     <Phone className="mr-2 h-4 w-4" />
-                    Commander
+                    {t("Commander", "Order")}
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-2xl border-white/80 text-white bg-white/10 backdrop-blur" data-testid="button-facebook-hero">
@@ -140,9 +147,9 @@ export default function Home() {
           {/* Menu */}
           <Section id="menu" className="py-20 bg-neutral-950">
             <div className="max-w-7xl mx-auto px-4">
-              <h2 id="menu-title" className="text-3xl md:text-4xl font-bold text-center mb-3" data-testid="text-menu-title">Notre Menu Complet</h2>
+              <h2 id="menu-title" className="text-3xl md:text-4xl font-bold text-center mb-3" data-testid="text-menu-title">{t("Notre Menu Complet", "Our Full Menu")}</h2>
               <p className="text-center text-muted-foreground mb-12" data-testid="text-menu-description">
-                Toutes nos spécialités préparées avec des ingrédients frais
+                {t("Toutes nos spécialités préparées avec des ingrédients frais", "All our specialties prepared with fresh ingredients")}
               </p>
 
               {/* Pizzas Section */}
@@ -423,7 +430,7 @@ export default function Home() {
                 <Button asChild size="lg" className="rounded-2xl" data-testid="button-order-online">
                   <a href="/menu">
                     <ShoppingCart className="w-4 h-4 mr-2" />
-                    Commander en ligne
+                    {t("Commander en ligne", "Order online")}
                   </a>
                 </Button>
               </div>
@@ -434,12 +441,12 @@ export default function Home() {
           <Section id="offres" className="py-20 bg-black">
             <div className="max-w-7xl mx-auto px-4">
               <h2 id="offres-title" className="text-3xl md:text-4xl font-bold text-primary" data-testid="text-offers-title">
-                Offres Spéciales
+                {t("Offres Spéciales", "Special Offers")}
               </h2>
               <div className="mt-10 grid md:grid-cols-2 gap-6">
                 {[
-                  { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = la 2e à -50%", desc: "En livraison uniquement." },
-                  { icon: <Gift className="w-8 h-8 text-primary" />, title: "1 pizza achetée = 1 offerte", desc: "Sur place ou à emporter." },
+                  { icon: <Gift className="w-8 h-8 text-primary" />, title: t("1 pizza achetée = la 2e à -50%", "1 pizza bought = 2nd at -50%"), desc: t("En livraison uniquement.", "Delivery only.") },
+                  { icon: <Gift className="w-8 h-8 text-primary" />, title: t("1 pizza achetée = 1 offerte", "Buy 1 pizza = 1 free"), desc: t("Sur place ou à emporter.", "Dine in or takeaway.") },
                 ].map((o, i) => (
                   <Card key={i} className="rounded-2xl" data-testid={`card-offer-${i}`}>
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0">
@@ -458,7 +465,7 @@ export default function Home() {
           {/* Galerie */}
           <Section id="galerie" className="py-20 bg-neutral-950">
             <div className="max-w-7xl mx-auto px-4">
-              <h2 id="galerie-title" className="text-3xl md:text-4xl font-bold" data-testid="text-gallery-title">Galerie</h2>
+              <h2 id="galerie-title" className="text-3xl md:text-4xl font-bold" data-testid="text-gallery-title">{t("Galerie", "Gallery")}</h2>
               <div className="mt-10 grid md:grid-cols-3 gap-6">
                 {gallery.map((src, i) => (
                   <div key={i} className="relative h-64 rounded-2xl overflow-hidden ring-1 ring-white/10" data-testid={`gallery-item-${i}`}>
@@ -473,12 +480,12 @@ export default function Home() {
           <Section id="contact" className="py-20 bg-black">
             <div className="max-w-7xl mx-auto px-4">
               <h2 id="contact-title" className="text-3xl md:text-4xl font-bold mb-10" data-testid="text-contact-title">
-                Contact
+                {t("Contact", "Contact")}
               </h2>
               <div className="grid lg:grid-cols-3 gap-6">
                 <Card className="rounded-2xl" data-testid="card-contact">
                   <CardHeader>
-                    <CardTitle>Informations</CardTitle>
+                    <CardTitle>{t("Informations", "Information")}</CardTitle>
                   </CardHeader>
                 <CardContent className="space-y-3 text-sm">
                   <div className="flex items-center gap-2" data-testid="contact-phone">
@@ -520,7 +527,7 @@ export default function Home() {
               <div className="text-sm text-muted-foreground">Pizzas artisanales • Livraison • Sur place</div>
             </div>
             <div className="text-sm text-muted-foreground text-center" data-testid="footer-copyright">
-              © {new Date().getFullYear()} — Tous droits réservés.
+              © {new Date().getFullYear()} — {t("Tous droits réservés.", "All rights reserved.")}
             </div>
             <div className="flex justify-start md:justify-end">
               <Button asChild className="rounded-2xl" variant="default" data-testid="button-facebook-footer">

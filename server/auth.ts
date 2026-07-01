@@ -76,8 +76,14 @@ export function requireAuth(req: any, res: any, next: any) {
   res.status(401).json({ error: "Non autorisé" });
 }
 
+const ADMIN_USERNAMES = (process.env.ADMIN_USERNAMES || "admin").split(",").map(u => u.trim());
+
+export function isAdminUser(user: any): boolean {
+  return !!(user?.isAdmin || ADMIN_USERNAMES.includes(user?.username));
+}
+
 export function requireAdmin(req: any, res: any, next: any) {
-  if (req.isAuthenticated() && req.user?.isAdmin) {
+  if (req.isAuthenticated() && isAdminUser(req.user)) {
     return next();
   }
   res.status(403).json({ error: "Accès interdit - Admin uniquement" });

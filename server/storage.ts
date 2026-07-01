@@ -1,4 +1,4 @@
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, sql as sqlTag } from "drizzle-orm";
 import { db } from "./db";
 import {
   type User,
@@ -25,6 +25,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  makeUserAdmin(id: string): Promise<void>;
   
   getCategories(): Promise<MenuCategory[]>;
   createCategory(category: InsertMenuCategory): Promise<MenuCategory>;
@@ -65,6 +66,10 @@ export class DbStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(users).values(insertUser).returning();
     return user;
+  }
+
+  async makeUserAdmin(id: string): Promise<void> {
+    await db.execute(sqlTag`UPDATE users SET is_admin = TRUE WHERE id = ${id}`);
   }
 
   async getCategories(): Promise<MenuCategory[]> {

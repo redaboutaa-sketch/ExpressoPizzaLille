@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useCart } from "@/contexts/cart-context";
+import { useLang } from "@/contexts/language-context";
+import { LanguageToggle } from "@/components/language-toggle";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Minus, Plus, X, ShoppingCart, CheckCircle } from "lucide-react";
+import { Minus, Plus, X, ShoppingCart, CheckCircle, ArrowLeft } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -29,6 +31,7 @@ type CheckoutForm = z.infer<typeof checkoutSchema>;
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice } = useCart();
   const { toast } = useToast();
+  const { lang, t } = useLang();
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [orderId, setOrderId] = useState<string>("");
 
@@ -71,14 +74,14 @@ export default function CartPage() {
       setOrderConfirmed(true);
       clearCart();
       toast({
-        title: "Commande confirmée !",
-        description: "Nous avons bien reçu votre commande.",
+        title: t("Commande confirmée !", "Order confirmed!"),
+        description: t("Nous avons bien reçu votre commande.", "We have received your order."),
       });
     },
     onError: () => {
       toast({
-        title: "Erreur",
-        description: "Une erreur est survenue lors de la commande.",
+        title: t("Erreur", "Error"),
+        description: t("Une erreur est survenue lors de la commande.", "An error occurred while placing your order."),
         variant: "destructive",
       });
     },
@@ -92,22 +95,25 @@ export default function CartPage() {
             <div className="mx-auto mb-4">
               <CheckCircle className="w-16 h-16 text-green-500" />
             </div>
-            <CardTitle className="text-2xl">Commande confirmée !</CardTitle>
+            <CardTitle className="text-2xl">{t("Commande confirmée !", "Order confirmed!")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground">
-              Merci pour votre commande. Nous vous contacterons bientôt pour confirmer les détails.
+              {t(
+                "Merci pour votre commande. Nous vous contacterons bientôt pour confirmer les détails.",
+                "Thank you for your order. We will contact you soon to confirm the details."
+              )}
             </p>
             <p className="text-sm">
-              <strong>Numéro de commande :</strong> {orderId.substring(0, 8)}
+              <strong>{t("Numéro de commande :", "Order number:")} </strong> {orderId.substring(0, 8)}
             </p>
           </CardContent>
           <CardFooter className="flex flex-col gap-2">
             <Button asChild className="w-full" data-testid="button-continue-shopping">
-              <a href="/menu">Continuer mes achats</a>
+              <a href="/menu">{t("Continuer mes achats", "Continue shopping")}</a>
             </Button>
             <Button asChild variant="outline" className="w-full" data-testid="button-back-home">
-              <a href="/">Retour à l'accueil</a>
+              <a href="/">{t("Retour à l'accueil", "Back to home")}</a>
             </Button>
           </CardFooter>
         </Card>
@@ -120,10 +126,14 @@ export default function CartPage() {
       <div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
         <div className="text-center">
           <ShoppingCart className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-          <h1 className="text-2xl font-bold mb-2" data-testid="text-empty-cart">Votre panier est vide</h1>
-          <p className="text-muted-foreground mb-6">Ajoutez des articles depuis notre menu</p>
+          <h1 className="text-2xl font-bold mb-2" data-testid="text-empty-cart">
+            {t("Votre panier est vide", "Your cart is empty")}
+          </h1>
+          <p className="text-muted-foreground mb-6">
+            {t("Ajoutez des articles depuis notre menu", "Add items from our menu")}
+          </p>
           <Button asChild data-testid="button-go-to-menu">
-            <a href="/menu">Voir le menu</a>
+            <a href="/menu">{t("Voir le menu", "View menu")}</a>
           </Button>
         </div>
       </div>
@@ -133,7 +143,19 @@ export default function CartPage() {
   return (
     <div className="min-h-screen bg-black text-white py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8" data-testid="text-cart-title">Mon panier</h1>
+        <div className="flex justify-between items-center mb-8">
+          <div className="flex items-center gap-4">
+            <Button asChild variant="ghost" size="icon" data-testid="button-back-menu">
+              <a href="/menu">
+                <ArrowLeft className="w-4 h-4" />
+              </a>
+            </Button>
+            <h1 className="text-4xl font-bold" data-testid="text-cart-title">
+              {t("Mon panier", "My cart")}
+            </h1>
+          </div>
+          <LanguageToggle />
+        </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
@@ -144,15 +166,19 @@ export default function CartPage() {
                     {item.imageUrl && (
                       <img
                         src={item.imageUrl}
-                        alt={item.nameFr}
+                        alt={lang === "fr" ? item.nameFr : (item.nameEn || item.nameFr)}
                         className="w-24 h-24 object-cover rounded"
                       />
                     )}
                     <div className="flex-1">
                       <div className="flex justify-between items-start mb-2">
                         <div>
-                          <h3 className="font-semibold" data-testid={`cart-item-name-${item.id}`}>{item.nameFr}</h3>
-                          <p className="text-sm text-muted-foreground">{item.descriptionFr}</p>
+                          <h3 className="font-semibold" data-testid={`cart-item-name-${item.id}`}>
+                            {lang === "fr" ? item.nameFr : (item.nameEn || item.nameFr)}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {lang === "fr" ? item.descriptionFr : (item.descriptionEn || item.descriptionFr)}
+                          </p>
                         </div>
                         <Button
                           variant="ghost"
@@ -199,11 +225,11 @@ export default function CartPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle>Récapitulatif</CardTitle>
+                <CardTitle>{t("Récapitulatif", "Summary")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 <div className="flex justify-between">
-                  <span>Articles ({totalItems})</span>
+                  <span>{t(`Articles (${totalItems})`, `Items (${totalItems})`)}</span>
                   <span data-testid="text-total-price">{totalPrice.toFixed(2)}€</span>
                 </div>
               </CardContent>
@@ -211,7 +237,7 @@ export default function CartPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Informations de commande</CardTitle>
+                <CardTitle>{t("Informations de commande", "Order information")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Form {...form}>
@@ -221,7 +247,7 @@ export default function CartPage() {
                       name="customerName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Nom complet</FormLabel>
+                          <FormLabel>{t("Nom complet", "Full name")}</FormLabel>
                           <FormControl>
                             <Input placeholder="Jean Dupont" {...field} data-testid="input-name" />
                           </FormControl>
@@ -249,7 +275,7 @@ export default function CartPage() {
                       name="customerPhone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Téléphone</FormLabel>
+                          <FormLabel>{t("Téléphone", "Phone")}</FormLabel>
                           <FormControl>
                             <Input placeholder="06 12 34 56 78" {...field} data-testid="input-phone" />
                           </FormControl>
@@ -263,7 +289,7 @@ export default function CartPage() {
                       name="deliveryType"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Type de commande</FormLabel>
+                          <FormLabel>{t("Type de commande", "Order type")}</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger data-testid="select-delivery-type">
@@ -271,9 +297,9 @@ export default function CartPage() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="takeaway">À emporter</SelectItem>
-                              <SelectItem value="delivery">Livraison</SelectItem>
-                              <SelectItem value="dine-in">Sur place</SelectItem>
+                              <SelectItem value="takeaway">{t("À emporter", "Takeaway")}</SelectItem>
+                              <SelectItem value="delivery">{t("Livraison", "Delivery")}</SelectItem>
+                              <SelectItem value="dine-in">{t("Sur place", "Dine in")}</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -287,7 +313,7 @@ export default function CartPage() {
                         name="customerAddress"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Adresse de livraison</FormLabel>
+                            <FormLabel>{t("Adresse de livraison", "Delivery address")}</FormLabel>
                             <FormControl>
                               <Input placeholder="226 Rue d'Arras, Lille" {...field} data-testid="input-address" />
                             </FormControl>
@@ -302,9 +328,13 @@ export default function CartPage() {
                       name="notes"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Notes (optionnel)</FormLabel>
+                          <FormLabel>{t("Notes (optionnel)", "Notes (optional)")}</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="Instructions spéciales..." {...field} data-testid="textarea-notes" />
+                            <Textarea
+                              placeholder={t("Instructions spéciales...", "Special instructions...")}
+                              {...field}
+                              data-testid="textarea-notes"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -317,7 +347,9 @@ export default function CartPage() {
                       disabled={createOrderMutation.isPending}
                       data-testid="button-submit-order"
                     >
-                      {createOrderMutation.isPending ? "Envoi..." : "Passer la commande"}
+                      {createOrderMutation.isPending
+                        ? t("Envoi...", "Sending...")
+                        : t("Passer la commande", "Place order")}
                     </Button>
                   </form>
                 </Form>

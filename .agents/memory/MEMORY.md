@@ -1,0 +1,1 @@
+- [Neon HTTP vs WebSocket driver](neon-driver-writes.md) — neon-http is read-only in Replit's PostgreSQL; must use neon-serverless Pool for writes
