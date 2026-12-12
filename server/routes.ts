@@ -4,9 +4,25 @@ import type { IStorage } from "./storage";
 import { insertReviewSchema, insertOrderSchema, insertOrderItemSchema, insertUserSchema, insertMenuItemSchema, insertMenuCategorySchema } from "@shared/schema";
 import passport from "passport";
 import bcrypt from "bcryptjs";
-import { requireAuth, requireAdmin, isAdminUser } from "./auth";
+import { requireAdmin, isAdminUser, loginRateLimit, recordLoginFailure, clearLoginFailures } from "./auth";
+import { pool } from "./db";
+
+// Champs modifiables par l'administration (les clés inconnues sont ignorées, les types validés).
+const updateMenuItemSchema = insertMenuItemSchema.partial();
+const updateCategorySchema = insertMenuCategorySchema.partial();
+const ORDER_STATUSES = ["pending", "confirmed", "preparing", "ready", "delivered", "completed", "cancelled"];
 
 export async function registerRoutes(app: Express, storage: IStorage): Promise<Server> {
+  // Sonde de santé (Docker healthcheck / supervision) : vérifie l'accès à la base.
+  app.get("/api/healthz", async (_req, res) => {
+    try {
+      await pool.query("SELECT 1");
+      res.json({ status: "ok" });
+    } catch {
+      res.status(503).json({ status: "db_unavailable" });
+    }
+  });
+
   app.get("/api/categories", async (_req, res) => {
     try {
       const categories = await storage.getCategories();
@@ -86,14 +102,19 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
     }
   });
 
+  // Inscription publique désactivée par défaut (aucune fonctionnalité du site ne l'utilise ;
+  // elle permettait de créer des comptes arbitraires). Réactivable via ALLOW_REGISTRATION=true.
   app.post("/api/auth/register", async (req, res) => {
+    if (process.env.ALLOW_REGISTRATION !== "true") {
+      return res.status(404).json({ error: "Not found" });
+    }
     try {
       const { username, password } = insertUserSchema.parse(req.body);
       const existingUser = await storage.getUserByUsername(username);
       if (existingUser) {
         return res.status(400).json({ error: "Nom d'utilisateur déjà pris" });
       }
-      const hashedPassword = await bcrypt.hash(password, 10);
+      const hashedPassword = await bcrypt.hash(password, 12);
       const user = await storage.createUser({ username, password: hashedPassword });
       res.status(201).json({ message: "Utilisateur créé avec succès", userId: user.id });
     } catch (error) {
@@ -102,15 +123,26 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
     }
   });
 
-  app.post("/api/auth/login", (req, res, next) => {
+  app.post("/api/auth/login", loginRateLimit, (req, res, next) => {
+    if (typeof req.body?.username !== "string" || typeof req.body?.password !== "string") {
+      return res.status(400).json({ error: "Identifiant et mot de passe requis" });
+    }
     passport.authenticate("local", (err: any, user: any, info: any) => {
       if (err) return next(err);
-      if (!user) return res.status(401).json({ error: info?.message || "Échec de la connexion" });
-      req.logIn(user, (err) => {
+      if (!user) {
+        recordLoginFailure(req);
+        return res.status(401).json({ error: info?.message || "Échec de la connexion" });
+      }
+      // Nouvel identifiant de session à la connexion (protection contre la fixation de session).
+      req.session.regenerate((err) => {
         if (err) return next(err);
-        return res.json({
-          message: "Connexion réussie",
-          user: { id: user.id, username: user.username, isAdmin: isAdminUser(user) },
+        req.logIn(user, (err) => {
+          if (err) return next(err);
+          clearLoginFailures(req);
+          return res.json({
+            message: "Connexion réussie",
+            user: { id: user.id, username: user.username, isAdmin: isAdminUser(user) },
+          });
         });
       });
     })(req, res, next);
@@ -119,7 +151,10 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
   app.post("/api/auth/logout", (req, res) => {
     req.logout((err) => {
       if (err) return res.status(500).json({ error: "Échec de la déconnexion" });
-      res.json({ message: "Déconnexion réussie" });
+      req.session.destroy(() => {
+        res.clearCookie("epl.sid");
+        res.json({ message: "Déconnexion réussie" });
+      });
     });
   });
 
@@ -145,7 +180,7 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
 
   app.put("/api/admin/categories/:id", requireAdmin, async (req, res) => {
     try {
-      const updated = await storage.updateCategory(req.params.id, req.body);
+      const updated = await storage.updateCategory(req.params.id, updateCategorySchema.parse(req.body));
       if (!updated) return res.status(404).json({ error: "Category not found" });
       res.json(updated);
     } catch (error) {
@@ -174,7 +209,7 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
 
   app.put("/api/admin/menu-items/:id", requireAdmin, async (req, res) => {
     try {
-      const updated = await storage.updateMenuItem(req.params.id, req.body);
+      const updated = await storage.updateMenuItem(req.params.id, updateMenuItemSchema.parse(req.body));
       if (!updated) return res.status(404).json({ error: "Menu item not found" });
       res.json(updated);
     } catch (error) {
@@ -203,6 +238,9 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
   app.put("/api/admin/orders/:id/status", requireAdmin, async (req, res) => {
     try {
       const { status } = req.body;
+      if (typeof status !== "string" || !ORDER_STATUSES.includes(status)) {
+        return res.status(400).json({ error: "Statut invalide" });
+      }
       const updated = await storage.updateOrderStatus(req.params.id, status);
       if (!updated) return res.status(404).json({ error: "Order not found" });
       res.json(updated);
@@ -236,36 +274,6 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
       res.json({ message: "Review deleted" });
     } catch (error) {
       res.status(500).json({ error: "Failed to delete review" });
-    }
-  });
-
-  app.post("/api/setup/set-all-available", async (req, res) => {
-    try {
-      const { secret } = req.body;
-      if (secret !== "expresso-setup-2026") return res.status(403).json({ error: "Invalid secret" });
-      const { db } = await import("./db");
-      const { sql: rawSql } = await import("drizzle-orm");
-      await db.execute(rawSql`UPDATE menu_items SET available = TRUE`);
-      const items = await storage.getMenuItems();
-      const availableCount = items.filter(i => i.available).length;
-      res.json({ message: `Updated all items. Available: ${availableCount}/${items.length}` });
-    } catch (error) {
-      res.status(500).json({ error: String(error) });
-    }
-  });
-
-  app.post("/api/setup/make-admin", async (req, res) => {
-    try {
-      const { secret, username } = req.body;
-      if (secret !== "expresso-setup-2026") {
-        return res.status(403).json({ error: "Invalid secret" });
-      }
-      const user = await storage.getUserByUsername(username || "admin");
-      if (!user) return res.status(404).json({ error: "User not found" });
-      await storage.makeUserAdmin(user.id);
-      res.json({ message: "User promoted to admin", username: user.username });
-    } catch (error) {
-      res.status(500).json({ error: String(error) });
     }
   });
 

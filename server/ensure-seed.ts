@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { db } from "./db";
 import { users, menuCategories, menuItems } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 const CATEGORIES = [
   { name: "pizzas-tomate",  nameFr: "Pizzas Sauce Tomate",  nameEn: "Tomato Sauce Pizzas",  order: 1 },
@@ -74,48 +74,72 @@ const DESSERTS = [
     "5.50", 1),
 ];
 
+/**
+ * Politique de seed (voir docs/SEED_POLICY.md) :
+ *  - désactivé par défaut ; actif uniquement si SEED_ON_EMPTY=true ;
+ *  - n'insère des données QUE si la base ne contient AUCUNE catégorie ET AUCUN article ;
+ *  - ne modifie, ne supprime et ne recrée jamais une donnée existante ;
+ *  - exécuté dans une transaction protégée par un verrou consultatif
+ *    (pas de doublons si plusieurs instances démarrent en même temps).
+ */
 export async function ensureSeedData(log: (msg: string) => void) {
+  if (process.env.SEED_ON_EMPTY !== "true") return;
   try {
-    const existingCats = await db.select().from(menuCategories);
-    if (existingCats.length > 0) return;
+    await db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(727001)`);
+      const [{ n: catCount }] = (await tx.execute(sql`SELECT count(*)::int AS n FROM menu_categories`)).rows as any;
+      const [{ n: itemCount }] = (await tx.execute(sql`SELECT count(*)::int AS n FROM menu_items`)).rows as any;
+      if (catCount > 0 || itemCount > 0) {
+        log(`Seed ignoré : base non vide (${catCount} catégories, ${itemCount} articles).`);
+        return;
+      }
 
-    log("No categories found — seeding initial data…");
+      log("Base vide et SEED_ON_EMPTY=true — insertion du catalogue initial…");
+      const cats = await tx.insert(menuCategories).values(CATEGORIES).returning();
+      const catId = (name: string) => cats.find((c) => c.name === name)!.id;
 
-    for (const cat of CATEGORIES) {
-      await db.insert(menuCategories).values(cat).onConflictDoNothing();
-    }
+      const rows = [
+        ...TOMATE.map((p) => ({ ...p, categoryId: catId("pizzas-tomate") })),
+        ...CREME.map((p) => ({ ...p, categoryId: catId("pizzas-creme") })),
+        ...BURGERS.map((p) => ({ ...p, categoryId: catId("burgers") })),
+        ...ROULES.map((p) => ({ ...p, categoryId: catId("roules") })),
+        ...DESSERTS.map((p) => ({ ...p, categoryId: catId("desserts") })),
+      ];
 
-    const cats = await db.select().from(menuCategories);
-    const catId = (name: string) => cats.find(c => c.name === name)!.id;
-
-    const rows = [
-      ...TOMATE.map(p  => ({ ...p, categoryId: catId("pizzas-tomate") })),
-      ...CREME.map(p   => ({ ...p, categoryId: catId("pizzas-creme")  })),
-      ...BURGERS.map(p => ({ ...p, categoryId: catId("burgers")       })),
-      ...ROULES.map(p  => ({ ...p, categoryId: catId("roules")        })),
-      ...DESSERTS.map(p=> ({ ...p, categoryId: catId("desserts")      })),
-    ];
-
-    await db.insert(menuItems).values(rows);
-    log(`Seed complete — ${rows.length} items inserted.`);
+      await tx.insert(menuItems).values(rows);
+      log(`Seed terminé — ${cats.length} catégories, ${rows.length} articles insérés.`);
+    });
   } catch (e) {
-    log("Warning: seed failed — " + String(e));
+    log("Avertissement : seed échoué — " + String(e));
   }
 }
 
+/**
+ * Création initiale du compte administrateur, UNIQUEMENT si :
+ *  - ADMIN_BOOTSTRAP_PASSWORD est défini (>= 12 caractères) ;
+ *  - et aucun utilisateur de ce nom n'existe.
+ * Ne réinitialise jamais un mot de passe existant. Aucun mot de passe dans le code.
+ * Pour une réinitialisation : scripts/admin-set-password.ts (voir docs/ADMINISTRATION.md).
+ */
 export async function ensureAdminUser(
   storage: { getUserByUsername(u: string): Promise<any>; createUser(u: any): Promise<any>; makeUserAdmin(id: string): Promise<void> },
   log: (msg: string) => void,
 ) {
+  const password = process.env.ADMIN_BOOTSTRAP_PASSWORD;
+  if (!password) return;
+  const username = process.env.ADMIN_BOOTSTRAP_USERNAME || "admin";
+  if (password.length < 12) {
+    log("ADMIN_BOOTSTRAP_PASSWORD trop court (< 12 caractères) : compte administrateur non créé.");
+    return;
+  }
   try {
-    const existing = await storage.getUserByUsername("admin");
-    if (!existing) {
-      const hash = await bcrypt.hash("Samiradmin2026", 10);
-      const newAdmin = await storage.createUser({ username: "admin", password: hash });
-      await storage.makeUserAdmin(newAdmin.id);
-      log("Admin user created automatically");
-    }
+    const existing = await storage.getUserByUsername(username);
+    if (existing) return;
+    const hash = await bcrypt.hash(password, 12);
+    const newAdmin = await storage.createUser({ username, password: hash });
+    await storage.makeUserAdmin(newAdmin.id);
+    log(`Compte administrateur « ${username} » créé (amorçage initial).`);
   } catch (e) {
-    log("Warning: could not ensure admin user — " + String(e));
+    log("Avertissement : création du compte administrateur impossible — " + String(e));
   }
 }

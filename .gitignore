@@ -4,3 +4,9 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+# Hostinger : données d'exécution, secrets, sauvegardes (jamais dans Git)
+runtime/
+.env
+.env.*
+!.env.example
+*.dump
