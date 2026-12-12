@@ -77,6 +77,11 @@ app.use((req, res, next) => {
     res.status(status).json({ message: status >= 500 ? "Internal Server Error" : message });
   });
 
+  // Route d'API inconnue : 404 JSON (et non la page HTML du site)
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found" });
+  });
+
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
   // doesn't interfere with the other routes
