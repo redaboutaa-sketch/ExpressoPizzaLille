@@ -36,7 +36,7 @@ Données : catalogue de production (API publique) ; pas de commandes ni d'avis r
 | `/api/setup/make-admin` (porte dérobée) | PASS : 404 |
 | Inscription publique | PASS : 404 |
 | Routes admin sans session | PASS : 403 |
-| Ancien mot de passe `Samiradmin2026` | PASS : refusé (401) |
+| Ancien mot de passe administrateur (publié dans Git) | PASS : refusé (401) |
 | POST formulaire (CSRF) | PASS : 415 |
 | 6e tentative de connexion échouée | PASS : 429 |
 | En-têtes nosniff / X-Frame-Options / Referrer-Policy, sans x-powered-by | PASS |

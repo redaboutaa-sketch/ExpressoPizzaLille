@@ -7,9 +7,9 @@ Constats établis par lecture du code de `main` (le bundle client servi en produ
 Le dépôt GitHub `redaboutaa-sketch/ExpressoPizzaLille` est **PUBLIC**. Il contient :
 | # | Constat | Gravité | Fichier / commit |
 |---|---|---|---|
-| S1 | Porte dérobée `POST /api/setup/make-admin` protégée par un secret écrit en clair (`expresso-setup-2026`) : promeut n'importe quel compte administrateur | **Critique** | server/routes.ts |
+| S1 | Porte dérobée `POST /api/setup/make-admin` protégée par un secret écrit en clair dans le code : promeut n'importe quel compte administrateur | **Critique** | server/routes.ts |
 | S2 | Inscription publique ouverte `POST /api/auth/register` : combinée à S1, n'importe qui peut devenir administrateur et modifier/supprimer le catalogue, lire les commandes (données clients) | **Critique** | server/routes.ts |
-| S3 | Mot de passe administrateur en clair dans le code et l'historique (`Samiradmin2026`, `admin123`) | **Élevée** | server/ensure-seed.ts, scripts/*, commits 987bdc1, a9a6cf6, c7f1985 |
+| S3 | Mot de passe administrateur en clair dans le code et l'historique | **Élevée** | server/ensure-seed.ts, scripts/*, commits 987bdc1, a9a6cf6, c7f1985 |
 | S4 | `POST /api/setup/set-all-available` avec le même secret | Moyenne | server/routes.ts |
 | S5 | Secret de session par défaut écrit dans le code si `SESSION_SECRET` absent | Moyenne | server/auth.ts |
 | S6 | Messages de connexion distinguant identifiant inexistant / mot de passe faux ; aucune limitation des tentatives | Moyenne | server/auth.ts |
