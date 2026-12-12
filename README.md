@@ -1,76 +1,29 @@
 # Expresso Pizza Lille
 
-A professional restaurant showcase website for Expresso Pizza in Lille, France. Features a stunning red and black design with smooth animations, responsive layout, and SEO optimization.
+Site du restaurant Expresso Pizza Lille (226 Rue d'Arras, 59000 Lille — 03 20 54 12 61) :
+présentation, menu dynamique (catégories, articles, prix FR/EN), panier et envoi de commande,
+avis clients, et interface d'administration du catalogue.
 
-## Features
+Production : https://expressopizzalille.com — hébergement : VPS Hostinger (Docker + Traefik).
 
-- 🍕 Full-screen hero section with appetizing pizza imagery
-- 📱 Fully responsive design with mobile menu
-- 🎨 Modern red and black color scheme
-- ⚡ Smooth scroll navigation
-- 📍 Integrated Google Maps
-- 🔍 SEO optimized with JSON-LD structured data
-- ♿ Accessible with ARIA labels and semantic HTML
+## Pile technique
+- Frontend : React 18, TypeScript, Vite 5, Tailwind CSS, shadcn/ui, wouter, TanStack Query
+- Backend : Express 4, Passport (local), sessions PostgreSQL (connect-pg-simple)
+- Base : PostgreSQL 16 via Drizzle ORM (`shared/schema.ts`)
+- Node.js 22, npm
 
-## Sections
-
-- **Hero**: Eye-catching full-screen introduction with call-to-action buttons
-- **Menu**: Showcase of signature pizzas
-- **Offers**: Special promotional deals (1+1 at 50%, free delivery)
-- **Gallery**: Beautiful photo gallery of food and restaurant
-- **Contact**: Phone, address, hours, and embedded map
-
-## Tech Stack
-
-- **Frontend**: React + TypeScript + Vite
-- **Styling**: Tailwind CSS + Shadcn UI
-- **Icons**: Lucide React
-- **Routing**: Wouter
-
-## Development
-
+## Développement
 ```bash
-# Install dependencies (already done via Replit packager)
-npm install
-
-# Start development server
-npm run dev
+npm ci
+export DATABASE_URL=postgres://user:pass@localhost:5432/expresso   # base locale
+npm run db:push      # crée le schéma
+SEED_ON_EMPTY=true ADMIN_BOOTSTRAP_PASSWORD='<12+ caractères>' npm run dev
 ```
+Variables : voir `.env.example`.
 
-## AI Image Generation (Optional)
+## Exploitation
+Voir `CLAUDE.md` et `docs/` : ARCHITECTURE, DEPLOYMENT, OPERATIONS, DATABASE, SEED_POLICY,
+ADMINISTRATION, SECURITY, BACKUP_RESTORE, ROLLBACK, DNS_CONFIGURATION, SEO_BASELINE,
+ASSETS_INVENTORY, MIGRATION_REPLIT_HOSTINGER, VALIDATION_REPORT.
 
-The website currently uses professional stock images and works perfectly as-is. If you want to generate custom AI images instead:
-
-1. Get an OpenAI API key from https://platform.openai.com
-2. Add your `OPENAI_API_KEY` to Replit Secrets
-3. Run the generation script:
-
-```bash
-npx tsx scripts/generate-images.ts
-```
-
-This will create high-quality AI-generated images for:
-- Hero banner (pizza-hero.jpg)
-- Menu items (pizza1.jpg, pizza2.jpg, pizza3.jpg)
-- Restaurant interior (menu1.jpg, menu2.jpg)
-- Logo (logo_expresso_pizza.jpg)
-
-Images are saved to `client/public/images/`
-
-**Note:** The script will gracefully exit if no API key is found, so you can safely ignore it if you're happy with the current stock images.
-
-## Restaurant Information
-
-**Expresso Pizza Lille**
-- 📍 226 Rue d'Arras, 59000 Lille
-- 📞 03 20 54 12 61
-- 🕐 Lun–Dim 11h–14h / 18h–23h
-
-## Special Offers
-
-- 1 pizza achetée = la 2e à -50%
-- Livraison gratuite à partir de 15€
-
-## License
-
-© 2025 Expresso Pizza Lille - All rights reserved
+© Expresso Pizza Lille — tous droits réservés.
