@@ -9,7 +9,10 @@ URLFILE="$RUNTIME/secrets/replit-prod.url"
 [[ -s "$URLFILE" ]] || die "renseigner $URLFILE (DATABASE_URL de production Replit), droits 600"
 LABEL="${1:-export}"; TS="$(date -u +%Y%m%dT%H%M%SZ)"; DIR="$RUNTIME/backups/replit"; mkdir -p "$DIR"; chmod 700 "$DIR"
 OUT="$DIR/$TS-$LABEL"
-run_pg() { local img=$1; shift; docker run --rm -i --network bridge -e PGURL="$(cat "$URLFILE")" "$img" "$@"; }
+# URL transmise via un fichier d'environnement (600) : jamais dans la ligne de commande (ps) ni les logs
+ENVF="$(mktemp "$RUNTIME/secrets/.pgurl.XXXXXX")"; chmod 600 "$ENVF"; trap 'rm -f "$ENVF"' EXIT
+printf 'PGURL=%s\n' "$(tr -d '\r\n' < "$URLFILE")" > "$ENVF"
+run_pg() { local img=$1; shift; docker run --rm -i --network bridge --env-file "$ENVF" "$img" "$@"; }
 MAJOR=$(run_pg postgres:16-alpine sh -c 'psql "$PGURL" -qAt -c "SHOW server_version_num"' | cut -c1-2)
 [[ "$MAJOR" =~ ^[0-9]+$ ]] || die "connexion à la base Replit impossible"
 IMG="postgres:${MAJOR}-alpine"; log "Serveur source PostgreSQL $MAJOR ; client $IMG"

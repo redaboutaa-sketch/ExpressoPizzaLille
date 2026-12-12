@@ -15,7 +15,7 @@ die() { log "ERREUR: $*"; exit 1; }
 with_lock() { flock -w 900 "$SHARED_LOCK" "$@"; }
 
 # Lit une variable de compose.env sans exécuter le fichier
-env_get() { grep -E "^$1=" "$COMPOSE_ENV" 2>/dev/null | tail -1 | cut -d= -f2- | sed "s/^'//; s/'$//"; }
+env_get() { { grep -E "^$1=" "$COMPOSE_ENV" 2>/dev/null || true; } | tail -1 | cut -d= -f2- | sed "s/^'//; s/'$//"; }
 
 # Écrit/remplace une variable de compose.env (valeur sans caractère spécial)
 env_set() {
