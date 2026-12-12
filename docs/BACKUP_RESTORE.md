@@ -5,7 +5,7 @@
 (comptage et empreinte MD5 du contenu de chaque table). Libellé `daily` : rotation à 14 fichiers.
 Sauvegardes automatiques : avant chaque `deploy.sh … prod` et `db-schema-push.sh prod`.
 
-Planification (à activer à la bascule, prod non alimentée avant) — `/etc/cron.d/expressopizzalille` :
+Planification **installée le 2026-12-12** (heure du serveur : Europe/Paris ; testée dans un environnement type cron : sauvegarde + RESTORE-CHECK OK) — `/etc/cron.d/expressopizzalille` :
 ```
 15 3 * * * root /opt/expressopizzalille/deploy/scripts/backup.sh prod daily >> /opt/expressopizzalille/runtime/backups/cron.log 2>&1
 45 3 * * 0 root /opt/expressopizzalille/deploy/scripts/restore-check.sh prod >> /opt/expressopizzalille/runtime/backups/cron.log 2>&1
